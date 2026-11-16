@@ -1,4 +1,4 @@
-# 7BLOCK SHARE HUB - Render API
+# 7BLOCK - Render API
 
 This is the Node.js API backend. It provides shared PostgreSQL storage for accounts, projects, public likes/dislikes and comments/replies. Owner credentials are checked on the server, not in the HTML.
 
