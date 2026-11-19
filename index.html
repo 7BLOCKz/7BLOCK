@@ -505,6 +505,21 @@ body.site-locked>#bgCanvas{visibility:visible!important;pointer-events:none!impo
 #siteGateRetry{display:none;margin:10px auto 0}
 
 </style>
+
+<style id="7block-auth-comment-enhancements">
+.password-row{display:flex;align-items:stretch;gap:8px;width:100%}
+.password-row #suPassword{flex:1;min-width:0}
+.password-toggle{flex:0 0 auto;min-width:68px;padding:0 13px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(255,255,255,.09);color:#fff;font-weight:700}
+.password-toggle:active{transform:scale(.97)}
+.cm-meta b.owner-glow,.sd-comment .owner-glow{
+  color:#58aaff!important;
+  text-shadow:0 0 5px rgba(45,145,255,.75),0 0 12px rgba(35,125,255,.55),0 0 20px rgba(35,125,255,.28);
+  animation:ownerBlueGlow 2.8s ease-in-out infinite alternate;
+}
+@keyframes ownerBlueGlow{from{text-shadow:0 0 4px rgba(45,145,255,.45),0 0 9px rgba(35,125,255,.3)}to{text-shadow:0 0 7px rgba(75,170,255,.9),0 0 16px rgba(35,125,255,.65),0 0 23px rgba(35,125,255,.35)}}
+@media(prefers-reduced-motion:reduce){.cm-meta b.owner-glow,.sd-comment .owner-glow{animation:none}}
+</style>
+
 </head>
 <body class="site-locked">
 <div id="siteGate" role="dialog" aria-modal="true" aria-labelledby="siteGateTitle">
@@ -602,8 +617,8 @@ body.site-locked>#bgCanvas{visibility:visible!important;pointer-events:none!impo
     <p class="pubnote" id="authNote">Create your 7BLOCK account</p>
     <div id="authNameWrap"><label>Name</label><input id="suName" placeholder="Your name" autocomplete="name"></div>
     <label>Email</label>
-    <input id="suEmail" type="email" placeholder="yourname@gmail.com" autocomplete="email" list="savedEmails"><datalist id="savedEmails"></datalist>
-    <div id="authPasswordWrap"><label>Password</label><input id="suPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password"></div>
+    <input id="suEmail" type="email" placeholder="yourname@gmail.com" autocomplete="email">
+    <div id="authPasswordWrap"><label for="suPassword">Password</label><div class="password-row"><input id="suPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password"><button type="button" id="togglePassword" class="password-toggle" aria-label="Show password" aria-pressed="false" onclick="togglePasswordVisibility()">Show</button></div></div>
     <p class="pubnote" id="authLoginHint" style="display:none">Use the same email and password you registered with.</p>
     <div class="cf-turnstile-wrap" style="margin:16px auto;min-height:76px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center">
       <div id="turnstileWidget" style="min-height:65px;min-width:300px;display:flex;justify-content:center;align-items:center"></div>
@@ -614,9 +629,7 @@ body.site-locked>#bgCanvas{visibility:visible!important;pointer-events:none!impo
       <button class="secondary auth-action" id="suSend" onclick="sendSignUp()">Create Account</button>
       <button class="secondary" onclick="closeSignUp()">Cancel</button>
     </div>
-    <button type="button" class="secondary auth-action" id="gSelect" onclick="selectGmail()" style="width:100%;min-height:54px;margin-top:10px"><svg class="ico" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.9-6.1C.9 16.4 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.500-5.800c-2.100 1.400-4.800 2.300-8.400 2.300-6.300 0-11.600-4-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg><span>Select Gmail</span></button>
-    <div class="err" id="gErr"></div>
-    <p class="pubnote" style="text-align:center;margin-top:12px" id="authBottom">Already have an account? <a href="#" onclick="event.preventDefault();openAuth('login')" style="color:#fff">Login</a></p>
+<p class="pubnote" style="text-align:center;margin-top:12px" id="authBottom">Already have an account? <a href="#" onclick="event.preventDefault();openAuth('login')" style="color:#fff">Login</a></p>
   </div>
 </div>
 
@@ -835,6 +848,13 @@ if(window.visualViewport){visualViewport.addEventListener('resize',pdFitSheet);v
 })();
 const pdExpanded=new Set();
 function cKey(c){return String(c.id!=null?c.id:(c.createdAt!=null?c.createdAt:''))}
+const VERIFIED_OWNER_EMAILS=new Set(["h51455213@gmail.com","7blockx1@gmail.com"]);
+function isVerifiedOwnerComment(c){return VERIFIED_OWNER_EMAILS.has(String(c&&c.email||"").trim().toLowerCase())||String(c&&c.role||"").toLowerCase()==="owner"}
+function togglePasswordVisibility(){
+  const input=document.getElementById("suPassword"),btn=document.getElementById("togglePassword");if(!input||!btn)return;
+  const show=input.type==="password";input.type=show?"text":"password";btn.textContent=show?"Hide":"Show";
+  btn.setAttribute("aria-label",show?"Hide password":"Show password");btn.setAttribute("aria-pressed",show?"true":"false");
+}
 function cParse(c){let t=String(c.text||''),pk=(c.parent_id!=null&&c.parent_id!=='')?String(c.parent_id):'';const m=t.match(/^\[r:([^\]]+)\]\s?/);if(m){t=t.slice(m[0].length);if(!pk)pk=m[1]}return{key:cKey(c),parent:pk,name:c.name||'User',text:t,at:c.createdAt,email:c.email||'',role:c.role||''}}
 async function pdLoadComments(){
   const p=activeDetailProject;if(!p)return;const box=document.getElementById('pdList');
@@ -850,7 +870,7 @@ async function pdLoadComments(){
     const mk=(x,rootKey,isReply)=>{
       const row=document.createElement('div');row.className='cm'+(isReply?' reply':'');
       const body=document.createElement('div');body.className='cm-body';
-      const meta=document.createElement('div');meta.className='cm-meta';const b=document.createElement('b');b.textContent=x.name;meta.append(b,x.at?timeAgo(x.at):'');
+      const meta=document.createElement('div');meta.className='cm-meta';const b=document.createElement('b');b.textContent=x.name;if(isVerifiedOwnerComment(x))b.classList.add('owner-glow');meta.append(b,x.at?timeAgo(x.at):'');
       const tx=document.createElement('div');tx.className='cm-text';tx.textContent=x.text;
       const rb=document.createElement('button');rb.type='button';rb.className='cm-rbtn';rb.textContent='Reply';
       rb.onclick=()=>pdStartReply(rootKey,x.name,isReply);
@@ -873,7 +893,7 @@ async function pdLoadComments(){
   }catch(e){box.innerHTML='';}
 }
 async function pdPostComment(parentKey,textArg,btnArg){
-  const u=currentUser();if(!u){alert('Please Sign Up / Login first.');return}
+  const u=currentUser();if(!u){openAuth('login');return}
   const p=activeDetailProject,inp=document.getElementById('pdInput');
   const text=String(textArg!=null?textArg:inp.value).trim();if(!p||!text)return;
   const btn=btnArg||document.getElementById('pdSend');btn.disabled=true;
@@ -960,11 +980,11 @@ async function loadProjectComments(){
     const d=await apiRequest("/api/projects/"+encodeURIComponent(activeSocialProject)+"/comments");
     box.innerHTML="";
     if(!d.comments.length){box.textContent="No comments yet. Be the first to comment.";return}
-    d.comments.forEach(c=>{const item=document.createElement("div");item.className="sd-comment";const meta=document.createElement("small");meta.textContent=(c.name||"User")+" · "+new Date(c.createdAt).toLocaleString();const body=document.createElement("div");body.textContent=c.text;item.append(meta,body);box.appendChild(item)});
+    d.comments.forEach(c=>{const item=document.createElement("div");item.className="sd-comment";const meta=document.createElement("small");const name=document.createElement("b");name.textContent=c.name||"User";if(isVerifiedOwnerComment(c))name.classList.add("owner-glow");meta.append(name,document.createTextNode(" · "+new Date(c.createdAt).toLocaleString()));const body=document.createElement("div");body.textContent=c.text;item.append(meta,body);box.appendChild(item)});
   }catch(e){box.textContent=e.message}
 }
 async function postProjectComment(){
-  const u=currentUser();if(!u){alert("Please Sign Up / Login first.");return}
+  const u=currentUser();if(!u){openAuth("login");return}
   const input=document.getElementById("socialInput"),text=input.value.trim();if(!text)return;
   const btn=document.getElementById("socialSend");btn.disabled=true;
   try{await apiRequest("/api/projects/"+encodeURIComponent(activeSocialProject)+"/comments",{method:"POST",body:JSON.stringify({text})});input.value="";await loadProjectComments();const like=document.getElementById("like-"+activeSocialProject);const cb=[...document.querySelectorAll(".project-social button")].find(x=>x.textContent.startsWith("💬 Comments"));if(like)refreshProjectSocial(activeSocialProject,like,cb);if(activeDetailProject&&String(activeDetailProject.id)===String(activeSocialProject))await refreshDetail()}
