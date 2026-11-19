@@ -443,6 +443,9 @@ header.scrolled .plus-wrap{top:4px}
 #pdList .cm-thread-card>.cm{margin:0}
 #pdList .cm-thread-card .cm.reply{margin:7px 0 0 13px;padding:7px 8px;border-left:2px solid rgba(190,205,245,.20);border-radius:7px;background:rgba(255,255,255,.025)}
 #pdList .cm-empty{padding:26px 10px}
+#socialComments .sd-comment-text.cm-clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#pdList .cm-text.cm-clamped{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#pdList .cm-more{margin-left:-8px}
 #pdList .cm.longpress-target{touch-action:pan-y}
 #onlineVerify{display:none;margin:8px 0 12px;padding:10px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.045)}
 #onlineVerifyStatus{font-size:12px;color:rgba(255,255,255,.72);margin-bottom:8px}
@@ -460,6 +463,30 @@ header.scrolled .plus-wrap{top:4px}
 .cm-ractions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
 .cm-ractions button{height:36px;padding:0 16px;font-size:14px}
 
+#pdSheet .ps-head{display:grid;grid-template-columns:1fr 42px 42px;align-items:center;gap:10px;padding-right:10px}
+#pdSheet .ps-refresh{width:38px;height:38px;min-width:0;padding:0;font-size:23px;color:#dbeafe}
+#pdSheet .pd-refresh-verify{flex:0 0 auto;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.1);text-align:center;background:rgba(255,255,255,.035);font-size:12px;color:rgba(255,255,255,.72)}
+#pdRefreshWidget{width:100%;max-width:304px;min-height:65px;margin:8px auto 0;display:flex;align-items:center;justify-content:center;overflow:visible}
+/* ===== Full-screen profile and branded account dialogs ===== */
+.profile-fullscreen{padding:0!important;overflow:auto;background:rgba(0,0,0,.22)!important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.profile-page-card{position:relative;width:100%;min-height:100dvh;margin:0;padding:clamp(76px,10vh,110px) clamp(18px,5vw,56px) 36px;background:rgba(2,4,8,.46);border:0;border-radius:0;box-shadow:none}
+.profile-back{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:3;width:42px;height:42px;padding:0;border-radius:50%;font-size:19px}
+.profile-brand,.success-brand{font-family:Orbitron,Arial,sans-serif;letter-spacing:4px;text-align:center;font-size:clamp(26px,5vw,42px);font-weight:900;text-shadow:0 0 16px rgba(120,170,255,.55);margin:0 auto 22px}
+.profile-page-card h2{text-align:center;font-size:clamp(24px,4vw,34px);margin:0 0 32px}
+.profile-detail{width:min(100%,680px);margin:14px auto;padding:18px 20px;border:1px solid rgba(220,232,255,.2);border-radius:16px;background:rgba(10,14,22,.48);box-shadow:inset 0 1px rgba(255,255,255,.05)}
+.profile-detail span{display:block;color:rgba(255,255,255,.58);font-size:12px;margin-bottom:7px}.profile-detail b{display:block;font-size:16px;overflow-wrap:anywhere}
+.profile-page-card #profileLogout{display:flex;width:min(100%,680px)!important;margin:30px auto 0!important}
+.comment-delete-modal,.auth-success-modal{display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.comment-delete-card,.auth-success-card{width:min(100%,440px);margin:auto;padding:24px;border-radius:22px;background:linear-gradient(155deg,rgba(16,19,27,.97),rgba(3,4,8,.98));border:1px solid rgba(220,232,255,.22);box-shadow:0 24px 80px rgba(0,0,0,.75)}
+.delete-comment-preview{margin:14px 0 18px;padding:13px;border-radius:13px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.045)}
+.delete-comment-preview>b{font-size:13px;color:#dbeafe}.delete-comment-preview p{margin:7px 0 0;font-size:14px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;max-height:4.35em;overflow:hidden}.delete-comment-preview p.expanded{max-height:none}
+.cm-more{display:inline-flex;margin:5px 0 0;padding:4px 8px;border:0;background:transparent;box-shadow:none;color:#a8c9ff;font-size:12px}.cm-more::before,.cm-more::after{display:none}
+.auth-success-modal{display:none;align-items:center;justify-content:center}.auth-success-card{text-align:center}.success-mark{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(95,220,160,.14);border:1px solid rgba(120,255,190,.45);font-size:28px;color:#9effc8}.success-brand{font-size:25px;margin-bottom:12px}.auth-success-card p{color:rgba(255,255,255,.78);overflow-wrap:anywhere}.auth-success-card button{width:100%;margin-top:10px}
+/* Keep Cloudflare's 300px challenge fully inside narrow and desktop layouts. */
+.cf-turnstile-wrap{max-width:100%;overflow:visible!important;padding-inline:2px}.cf-turnstile-wrap>div{width:100%;max-width:304px;min-width:0!important;margin-inline:auto;overflow:visible!important}.cf-turnstile-wrap iframe,#siteGateWidget iframe,#onlineVerifyWidget iframe{max-width:100%!important}
+#siteGate .gate-card{width:min(100%,460px);max-width:calc(100vw - 28px);overflow:visible;padding-inline:clamp(12px,4vw,24px)}
+#siteGateWidget{width:100%;max-width:304px;margin-inline:auto;overflow:visible!important}
+@media(min-width:700px){.profile-page-card{padding-top:100px}.profile-detail{padding:22px 24px}}
 /* ===== Toast ===== */
 #toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:20000;transform:translate(-50%,20px);max-width:86vw;padding:11px 18px;border-radius:999px;
   background:rgba(18,19,24,.96);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
@@ -639,7 +666,25 @@ body.site-locked>#bgCanvas{visibility:visible!important;pointer-events:none!impo
   </div>
 </div>
 
-<section id="profilePage" class="modal" style="display:none;z-index:10000"><div class="modal-card" style="max-width:680px;width:94%;min-height:80vh"><button class="secondary" onclick="closeProfile()">✕ Back</button><h2>Profile</h2><p><b>Name</b><br><span id="profileName"></span></p><p><b>Email</b><br><span id="profileEmail"></span></p><button class="danger" id="profileLogout" style="width:100%;margin-top:22px" onclick="userLogout()">Logout Account</button></div></section>
+<section id="profilePage" class="modal profile-fullscreen" style="display:none;z-index:10000" aria-label="Profile page">
+  <div class="profile-page-card">
+    <button class="secondary profile-back" type="button" onclick="closeProfile()" aria-label="Back">✕</button>
+    <div class="profile-brand">7BLOCK</div><h2>Profile</h2>
+    <div class="profile-detail"><span>Account name</span><b id="profileName"></b></div>
+    <div class="profile-detail"><span>Email address</span><b id="profileEmail"></b></div>
+    <button class="danger" id="profileLogout" style="width:100%;margin-top:28px" onclick="userLogout()">Logout Account</button>
+  </div>
+</section>
+<div id="commentDeleteModal" class="modal comment-delete-modal" style="display:none;z-index:18000" role="dialog" aria-modal="true" aria-labelledby="commentDeleteTitle">
+  <div class="modal-card comment-delete-card">
+    <h2 id="commentDeleteTitle">Delete comment?</h2>
+    <div class="delete-comment-preview"><b id="deleteCommentUser"></b><p id="deleteCommentText"></p><button type="button" class="cm-more" id="deleteCommentMore" style="display:none" onclick="toggleDeleteCommentMore()">More</button></div>
+    <div class="row"><button type="button" class="danger" id="confirmCommentDelete" onclick="confirmCommentDelete()">Delete</button><button type="button" class="secondary" onclick="closeCommentDelete()">Cancel</button></div>
+  </div>
+</div>
+<div id="authSuccessModal" class="modal auth-success-modal" style="display:none;z-index:19000" role="dialog" aria-modal="true">
+  <div class="modal-card auth-success-card"><div class="success-mark">✓</div><div class="success-brand">7BLOCK</div><h2 id="authSuccessTitle">Welcome</h2><p id="authSuccessName"></p><p id="authSuccessEmail"></p><button type="button" class="secondary" onclick="closeAuthSuccess()">OK</button></div>
+</div>
 <section id="projectDetail" class="pd-page" style="display:none" aria-label="Project">
   <div class="pd-top">
     <button type="button" class="secondary pd-btn pd-back" onclick="closeProjectDetail()" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg><span>Back</span></button>
@@ -661,7 +706,8 @@ body.site-locked>#bgCanvas{visibility:visible!important;pointer-events:none!impo
 <div id="pdScrim" onclick="pdCloseSheet()"></div>
 <section id="pdSheet" role="dialog" aria-label="Comments">
   <div class="ps-grab"></div>
-  <div class="ps-head"><b id="pdCmCount">0 Comments</b><button type="button" class="secondary" aria-label="Close comments" onclick="pdCloseSheet()">✕</button></div>
+  <div class="ps-head"><b id="pdCmCount">0 Comments</b><button type="button" class="secondary ps-refresh" id="pdRefreshComments" aria-label="Refresh comments" title="Refresh with Cloudflare verification" onclick="refreshCommentBox()">⟳</button><button type="button" class="secondary" aria-label="Close comments" onclick="pdCloseSheet()">✕</button></div>
+  <div id="pdRefreshVerify" class="pd-refresh-verify" style="display:none"><span id="pdRefreshStatus">Complete Cloudflare verification to refresh comments.</span><div id="pdRefreshWidget"></div></div>
   <div class="ps-list" id="pdList"></div>
   <div class="ps-replyto" id="pdReplyTo" style="display:none"><span>Replying to <b id="pdReplyName"></b></span><button type="button" aria-label="Cancel reply" onclick="pdCancelReply()">✕</button></div>
   <div class="ps-compose"><textarea id="pdInput" maxlength="450" rows="1" placeholder="Add a comment..." aria-label="Add a comment"></textarea><button type="button" class="ps-send" id="pdSend" onclick="pdSubmit()">SEND</button></div>
@@ -847,7 +893,7 @@ function pdOpenSheet(){
 }
 function pdCloseSheet(){
   const sh=document.getElementById('pdSheet');if(!sh)return;
-  document.getElementById('pdScrim').classList.remove('open');sh.classList.remove('open');pdCloseCompose();pdFitSheet();
+  document.getElementById('pdScrim').classList.remove('open');sh.classList.remove('open');pdCloseCompose();const vr=document.getElementById('pdRefreshVerify');if(vr)vr.style.display='none';pdFitSheet();
 }
 if(window.visualViewport){visualViewport.addEventListener('resize',pdFitSheet);visualViewport.addEventListener('scroll',pdFitSheet)}
 (function(){
@@ -864,19 +910,42 @@ function togglePasswordVisibility(){
   btn.setAttribute("aria-label",show?"Hide password":"Show password");btn.setAttribute("aria-pressed",show?"true":"false");
 }
 function cParse(c){let t=String(c.text||''),pk=(c.parent_id!=null&&c.parent_id!=='')?String(c.parent_id):'';const m=t.match(/^\[r:([^\]]+)\]\s?/);if(m){t=t.slice(m[0].length);if(!pk)pk=m[1]}return{key:cKey(c),parent:pk,name:c.name||'User',text:t,at:c.createdAt,email:c.email||'',role:c.role||''}}
-let commentHoldTimer=null,commentHoldFired=false;
-function attachOwnerCommentDelete(target,projectId,commentId){
-  if(!ownerActive())return;
+let commentHoldTimer=null,commentHoldFired=false,commentDeleteTarget=null,commentDeleteBusy=false;
+function toggleDeleteCommentMore(){const p=document.getElementById("deleteCommentText"),b=document.getElementById("deleteCommentMore");if(!p||!b)return;const open=p.classList.toggle("expanded");b.textContent=open?"Less":"More"}
+function openCommentDelete(projectId,comment){
+  if(!ownerActive()||!comment)return;
+  commentDeleteTarget={projectId,commentId:comment.key};commentDeleteBusy=false;
+  const n=document.getElementById("deleteCommentUser"),t=document.getElementById("deleteCommentText"),m=document.getElementById("deleteCommentMore"),p=document.getElementById("commentDeleteModal");
+  n.textContent=comment.name||"User";t.textContent=comment.text||"";t.classList.remove("expanded");
+  m.style.display=(String(comment.text||"").length>180)?"inline-flex":"none";m.textContent="More";
+  const b=document.getElementById("confirmCommentDelete");b.disabled=false;b.textContent="Delete";p.style.display="flex";
+}
+function closeCommentDelete(){const p=document.getElementById("commentDeleteModal");if(p)p.style.display="none";commentDeleteTarget=null;commentDeleteBusy=false}
+async function confirmCommentDelete(){
+  if(commentDeleteBusy||!commentDeleteTarget||!ownerActive())return;
+  commentDeleteBusy=true;const b=document.getElementById("confirmCommentDelete");b.disabled=true;b.textContent="Deleting…";
+  const target=commentDeleteTarget;
+  try{await apiRequest("/api/projects/"+encodeURIComponent(target.projectId)+"/comments/"+encodeURIComponent(target.commentId),{method:"DELETE"});closeCommentDelete();if(activeDetailProject)await pdLoadComments();if(activeSocialProject)await loadProjectComments();if(activeDetailProject)await refreshDetail();toast("Comment deleted")}
+  catch(e){commentDeleteBusy=false;b.disabled=false;b.textContent="Delete";toast(e.message||"Could not delete comment.")}
+}
+function attachOwnerCommentDelete(target,projectId,comment){
+  if(!ownerActive()||!comment||!comment.key)return;
   target.classList.add("longpress-target");
-  const askDelete=async()=>{
-    if(!ownerActive()||!commentId)return;
-    if(!confirm("Delete this comment?"))return;
-    try{await apiRequest("/api/projects/"+encodeURIComponent(projectId)+"/comments/"+encodeURIComponent(commentId),{method:"DELETE"});await pdLoadComments();await refreshDetail();toast("Comment deleted")}
-    catch(e){alert(e.message||"Could not delete comment.")}
-  };
-  target.addEventListener("contextmenu",e=>{e.preventDefault();if(commentHoldFired){commentHoldFired=false;return}askDelete()});
-  target.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;commentHoldFired=false;clearTimeout(commentHoldTimer);commentHoldTimer=setTimeout(()=>{commentHoldFired=true;askDelete()},650)});
+  target.addEventListener("contextmenu",e=>{e.preventDefault();if(commentHoldFired){commentHoldFired=false;return}openCommentDelete(projectId,comment)});
+  target.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;commentHoldFired=false;clearTimeout(commentHoldTimer);commentHoldTimer=setTimeout(()=>{commentHoldFired=true;openCommentDelete(projectId,comment)},650)});
   ["pointerup","pointerleave","pointercancel"].forEach(ev=>target.addEventListener(ev,()=>clearTimeout(commentHoldTimer)));
+}
+let pdRefreshWidgetId=null,pdRefreshBusy=false;
+async function refreshCommentBox(){
+  const panel=document.getElementById("pdRefreshVerify"),status=document.getElementById("pdRefreshStatus"),box=document.getElementById("pdRefreshWidget");
+  if(!panel||!box||pdRefreshBusy)return;
+  panel.style.display="block";box.innerHTML="";status.textContent="Complete Cloudflare verification to refresh comments.";
+  try{await loadTurnstile();pdRefreshWidgetId=turnstile.render(box,{sitekey:TURNSTILE_SITE_KEY,theme:"dark",size:"normal",appearance:"always",execution:"render",callback:async token=>{
+    if(pdRefreshBusy)return;pdRefreshBusy=true;status.textContent="Verifying with Cloudflare…";
+    try{const r=await fetch(API_BASE_URL+"/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({turnstile_token:token})});const d=await r.json().catch(()=>({}));if(!r.ok||d.ok!==true)throw new Error(d.error||"Cloudflare verification failed.");await pdLoadComments();await refreshDetail();status.textContent="Comments refreshed successfully.";box.innerHTML="";setTimeout(()=>{if(panel)panel.style.display="none"},1200)}
+    catch(e){status.textContent=e.message;try{turnstile.reset(pdRefreshWidgetId)}catch(_){}}
+    finally{pdRefreshBusy=false}
+  },"expired-callback":()=>{status.textContent="Verification expired. Please try again."},"error-callback":()=>{status.textContent="Cloudflare verification error. Please retry."}})}catch(e){status.textContent=e.message}
 }
 async function pdLoadComments(){
   const p=activeDetailProject;if(!p)return;const box=document.getElementById('pdList');
@@ -891,13 +960,14 @@ async function pdLoadComments(){
     if(!tops.length){box.innerHTML='<div class="cm-empty"><b>No comments yet</b>Be the first to comment.</div>';return}
     const mk=(x,rootKey,isReply)=>{
       const row=document.createElement('div');row.className='cm'+(isReply?' reply':'');
-      attachOwnerCommentDelete(row,p.id,x.key);
+      attachOwnerCommentDelete(row,p.id,x);
       const body=document.createElement('div');body.className='cm-body';
       const meta=document.createElement('div');meta.className='cm-meta';const b=document.createElement('b');b.textContent=x.name;if(isVerifiedOwnerComment(x))b.classList.add('owner-glow');meta.append(b,x.at?timeAgo(x.at):'');
       const tx=document.createElement('div');tx.className='cm-text';tx.textContent=x.text;
+      if(String(x.text||'').length>180){tx.classList.add('cm-clamped');const more=document.createElement('button');more.type='button';more.className='cm-more';more.textContent='More';more.onclick=()=>{const expanded=!tx.classList.toggle('cm-clamped');more.textContent=expanded?'Less':'More'};body.append(meta,tx,more)}else body.append(meta,tx);
       const rb=document.createElement('button');rb.type='button';rb.className='cm-rbtn';rb.textContent='Reply';
       rb.onclick=()=>pdStartReply(rootKey,x.name,isReply);
-      body.append(meta,tx,rb);row.appendChild(body);return{row,body};
+      body.append(rb);row.appendChild(body);return{row,body};
     };
     const isO=x=>x.role==='owner'||isOwnerEmail(x.email);
     tops.slice().reverse().map((x,i)=>({x,i,o:isO(x)?0:1})).sort((a,b)=>a.o-b.o||a.i-b.i).map(z=>z.x).forEach(x=>{
@@ -974,8 +1044,10 @@ function openFromHash(){
   if(p&&(!activeDetailProject||String(activeDetailProject.id)!==id))openProjectDetail(p);
 }
 window.addEventListener('hashchange',openFromHash);
-async function openProfile(){try{const d=await apiRequest('/api/me');document.getElementById('profileName').textContent=d.user.name;document.getElementById('profileEmail').textContent=d.user.email;document.getElementById('profilePage').style.display='block'}catch(e){alert(e.message)}}
-function closeProfile(){document.getElementById('profilePage').style.display='none'}
+function showAuthSuccess(user,title){const modal=document.getElementById("authSuccessModal");document.getElementById("authSuccessTitle").textContent=title||"Welcome";document.getElementById("authSuccessName").textContent="Name: "+(user&&user.name||"");document.getElementById("authSuccessEmail").textContent="Email: "+(user&&user.email||"");modal.style.display="flex"}
+function closeAuthSuccess(){const m=document.getElementById("authSuccessModal");if(m)m.style.display="none"}
+async function openProfile(){try{const d=await apiRequest('/api/me');document.getElementById('profileName').textContent=d.user.name;document.getElementById('profileEmail').textContent=d.user.email;document.getElementById('profilePage').style.display='block';document.body.style.overflow='hidden'}catch(e){toast(e.message)}}
+function closeProfile(){document.getElementById('profilePage').style.display='none';document.body.style.overflow=''}
 let activeSocialProject=null;
 function commentDraftKey(projectId,kind){return "7block_comment_draft:"+String(projectId)+":"+kind}
 function saveCommentDraft(projectId,kind,value){try{localStorage.setItem(commentDraftKey(projectId,kind),String(value||""))}catch(e){}}
@@ -1020,7 +1092,7 @@ async function loadProjectComments(){
     const d=await apiRequest("/api/projects/"+encodeURIComponent(activeSocialProject)+"/comments");
     box.innerHTML="";
     if(!d.comments.length){box.textContent="No comments yet. Be the first to comment.";return}
-    d.comments.forEach(c=>{const item=document.createElement("div");item.className="sd-comment";if(ownerActive()){let hold=0;const del=async()=>{if(!confirm("Delete this comment?"))return;try{await apiRequest("/api/projects/"+encodeURIComponent(activeSocialProject)+"/comments/"+encodeURIComponent(c.id),{method:"DELETE"});await loadProjectComments();toast("Comment deleted")}catch(e){alert(e.message)}};item.addEventListener("contextmenu",e=>{e.preventDefault();del()});item.addEventListener("pointerdown",()=>{hold=setTimeout(del,650)});["pointerup","pointerleave","pointercancel"].forEach(ev=>item.addEventListener(ev,()=>clearTimeout(hold)))}const meta=document.createElement("small");const name=document.createElement("b");name.textContent=c.name||"User";if(isVerifiedOwnerComment(c))name.classList.add("owner-glow");meta.append(name,document.createTextNode(" · "+new Date(c.createdAt).toLocaleString()));const body=document.createElement("div");body.textContent=c.text;item.append(meta,body);box.appendChild(item)});
+    d.comments.forEach(c=>{const item=document.createElement("div");item.className="sd-comment";if(ownerActive()){let hold=0,fired=false;const ask=()=>{fired=true;openCommentDelete(activeSocialProject,{key:String(c.id),name:c.name||"User",text:c.text||""})};item.addEventListener("contextmenu",e=>{e.preventDefault();if(fired){fired=false;return}ask()});item.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;fired=false;hold=setTimeout(ask,650)});["pointerup","pointerleave","pointercancel"].forEach(ev=>item.addEventListener(ev,()=>clearTimeout(hold)))}const meta=document.createElement("small");const name=document.createElement("b");name.textContent=c.name||"User";if(isVerifiedOwnerComment(c))name.classList.add("owner-glow");meta.append(name,document.createTextNode(" · "+new Date(c.createdAt).toLocaleString()));const body=document.createElement("div");body.className="sd-comment-text";body.textContent=c.text||"";item.append(meta,body);if(String(c.text||"").length>180){body.classList.add("cm-clamped");const more=document.createElement("button");more.type="button";more.className="cm-more";more.textContent="More";more.onclick=()=>{const expanded=!body.classList.toggle("cm-clamped");more.textContent=expanded?"Less":"More"};item.appendChild(more)}box.appendChild(item)});
   }catch(e){box.textContent=e.message}
 }
 async function postProjectComment(){
@@ -1247,7 +1319,7 @@ function closeSignUp(){document.getElementById('signupModal').style.display='non
 function applyUserUI(){const user=currentUser(),sign=document.getElementById('mSignUp'),logout=document.getElementById('mUserLogout'),profile=document.getElementById('mProfile');if(user){sign.style.display='none';profile.style.display='';if(logout)logout.style.display=''}else{sign.style.display='';sign.textContent='Sign Up / Login';profile.style.display='none';if(logout)logout.style.display='none'}applyOwnerUI()}
 function suMsg(t,type){const e=document.getElementById('suMsg');e.textContent=t;e.className=t?type:''}
 function userLogout(){logoutTarget='user';{const t=document.getElementById('logoutConfirmTitle'),x=document.getElementById('logoutConfirmText');if(t)t.textContent='Logout Account?';if(x)x.textContent='Are you sure you want to logout?'}document.getElementById('confirmLogoutModal').style.display='block'}
-async function sendSignUp(){const mode=document.getElementById('signupModal').dataset.mode||'signup',name=document.getElementById('suName').value.trim(),email=document.getElementById('suEmail').value.trim().toLowerCase(),password=document.getElementById('suPassword').value;if(!email){suMsg('Enter your email.','err');return}if(mode==='signup'&&!name){suMsg('Enter your name.','err');return}if(password.length<8){suMsg('Password must be at least 8 characters.','err');return}if(!turnstileToken){suMsg('Complete Cloudflare verification first.','err');return}const b=document.getElementById('suSend');b.disabled=true;try{const d=await fetch(API_BASE_URL+(mode==='signup'?'/api/auth/signup':'/api/auth/login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,password,turnstile_token:turnstileToken})});const out=await d.json();if(!d.ok)throw new Error(out.error||'Authentication failed.');out.user.role=out.user.role==='owner'?'owner':'user';localStorage.setItem('7block_api_token',out.token);localStorage.setItem('7block_user_session',JSON.stringify(out.user));try{const a=JSON.parse(localStorage.getItem('7block_known_emails')||'[]');if(!a.includes(out.user.email))a.push(out.user.email);localStorage.setItem('7block_known_emails',JSON.stringify(a))}catch(e){}closeSignUp();applyUserUI();await loadProjects();alert(out.user.role==='owner'?'Owner account login successful.':'Login successful.')}catch(e){suMsg(e.message,'err');if(window.turnstile&&turnstileWidgetId!==null)turnstile.reset(turnstileWidgetId);turnstileToken=''}finally{b.disabled=false}}
+async function sendSignUp(){const mode=document.getElementById('signupModal').dataset.mode||'signup',name=document.getElementById('suName').value.trim(),email=document.getElementById('suEmail').value.trim().toLowerCase(),password=document.getElementById('suPassword').value;if(!email){suMsg('Enter your email.','err');return}if(mode==='signup'&&!name){suMsg('Enter your name.','err');return}if(password.length<8){suMsg('Password must be at least 8 characters.','err');return}if(!turnstileToken){suMsg('Complete Cloudflare verification first.','err');return}const b=document.getElementById('suSend');b.disabled=true;try{const d=await fetch(API_BASE_URL+(mode==='signup'?'/api/auth/signup':'/api/auth/login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,password,turnstile_token:turnstileToken})});const out=await d.json();if(!d.ok)throw new Error(out.error||'Authentication failed.');out.user.role=out.user.role==='owner'?'owner':'user';localStorage.setItem('7block_api_token',out.token);localStorage.setItem('7block_user_session',JSON.stringify(out.user));try{const a=JSON.parse(localStorage.getItem('7block_known_emails')||'[]');if(!a.includes(out.user.email))a.push(out.user.email);localStorage.setItem('7block_known_emails',JSON.stringify(a))}catch(e){}closeSignUp();applyUserUI();await loadProjects();showAuthSuccess(out.user,out.user.role==='owner'?'Owner account login successful':(mode==='signup'?'Account created successfully':'Login successful'))}catch(e){suMsg(e.message,'err');if(window.turnstile&&turnstileWidgetId!==null)turnstile.reset(turnstileWidgetId);turnstileToken=''}finally{b.disabled=false}}
 function applyOwnerUI(){
   updateDemoBtn();
   {const d=document.getElementById("mDeleted");if(d)d.style.display=ownerActive()?"":"none"}
@@ -1374,6 +1446,8 @@ setInterval(presencePing,25000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)presencePing()});
 window.addEventListener("pagehide",()=>{try{if(!demoOn())navigator.sendBeacon(API_BASE_URL+"/api/presence/leave",new Blob([JSON.stringify({guest_id:guestId()})],{type:"text/plain"}))}catch(e){}});
 
+/* Browser-controlled confirmation for toolbar refresh / closing the tab. Browsers do not allow custom HTML here. */
+window.addEventListener("beforeunload",function(e){if(window.__7blockAllowUnload)return;e.preventDefault();e.returnValue="Do you want to refresh 7BLOCK?";return e.returnValue});
 /* ---------- Internet connection screen ---------- */
 function updateNet(){
   document.getElementById("netScreen").classList.toggle("show",!navigator.onLine);
