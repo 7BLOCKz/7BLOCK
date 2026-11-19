@@ -491,6 +491,8 @@ body.profile-open>#profilePage{visibility:visible!important;opacity:1!important;
 .profile-detail{width:min(100%,680px);margin:14px auto;padding:18px 20px;border:1px solid rgba(220,232,255,.2);border-radius:16px;background:rgba(10,14,22,.48);box-shadow:inset 0 1px rgba(255,255,255,.05)}
 .profile-detail span{display:block;color:rgba(255,255,255,.58);font-size:12px;margin-bottom:7px}.profile-detail b{display:block;font-size:16px;overflow-wrap:anywhere}
 .profile-page-card #profileLogout{display:flex;width:min(100%,680px)!important;margin:30px auto 0!important}
+.profile-logout-confirm{width:min(100%,680px);margin:14px auto 0;padding:16px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(8,12,20,.88);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.profile-logout-confirm>b{display:block;font-size:16px}.profile-logout-confirm p{margin:7px 0 14px;color:rgba(255,255,255,.72);font-size:14px}.profile-logout-confirm .row{display:flex;gap:10px}.profile-logout-confirm .row button{flex:1;min-width:0}
 .comment-delete-modal,.auth-success-modal{display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .comment-delete-card,.auth-success-card{width:min(100%,440px);margin:auto;padding:24px;border-radius:22px;background:linear-gradient(155deg,rgba(16,19,27,.97),rgba(3,4,8,.98));border:1px solid rgba(220,232,255,.22);box-shadow:0 24px 80px rgba(0,0,0,.75)}
 .delete-comment-preview{margin:14px 0 18px;padding:13px;border-radius:13px;border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.045)}
@@ -500,7 +502,7 @@ body.profile-open>#profilePage{visibility:visible!important;opacity:1!important;
 /* Keep Cloudflare's 300px challenge fully inside narrow and desktop layouts. */
 .cf-turnstile-wrap{max-width:100%;overflow:visible!important;padding-inline:2px}.cf-turnstile-wrap>div{width:100%;max-width:304px;min-width:0!important;margin-inline:auto;overflow:visible!important}.cf-turnstile-wrap iframe,#siteGateWidget iframe,#onlineVerifyWidget iframe{max-width:100%!important}
 #siteGate .gate-card{width:min(100%,460px);max-width:calc(100vw - 28px);overflow:visible;padding-inline:clamp(12px,4vw,24px)}
-#siteGateWidget{display:block;width:calc(100% - 2px);max-width:304px;min-width:0;margin:0 auto;overflow:visible!important;box-sizing:border-box;border:1px solid rgba(255,255,255,.86);border-radius:4px;padding:0 1px 1px 0}
+#siteGateWidget{display:block;width:100%;max-width:304px;min-width:0;margin:0 auto;overflow:visible!important;box-sizing:border-box;border:0;border-radius:4px;padding:0;outline:1px solid rgba(255,255,255,.86);outline-offset:-1px}
 #siteGateWidget>div{max-width:100%!important;min-width:0!important;margin:0 auto!important;box-sizing:border-box}
 #siteGateWidget iframe{display:block;max-width:100%!important;width:100%!important;min-width:0!important;border:0!important;box-sizing:border-box}
 @media(min-width:700px){.profile-page-card{padding-top:100px}.profile-detail{padding:22px 24px}}
@@ -516,6 +518,8 @@ body.online-open>#onlineModal{visibility:visible!important;opacity:1!important;p
 #onlineModal #onList{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;padding:8px 2px 20px}
 #onlineModal .on-row{display:flex;align-items:center;gap:10px;margin:8px 0;padding:14px 15px;border:1px solid rgba(220,232,255,.16);border-radius:14px;background:rgba(10,15,24,.48);box-shadow:inset 0 1px rgba(255,255,255,.035)}
 #onlineModal .on-row .on-name{min-width:0;overflow-wrap:anywhere;font-weight:650}
+#onlineModal .on-row .on-name.owner-glow{color:#58aaff!important;text-shadow:0 0 5px rgba(45,145,255,.75),0 0 12px rgba(35,125,255,.55),0 0 20px rgba(35,125,255,.28);animation:ownerBlueGlow 2.8s ease-in-out infinite alternate}
+#onlineModal .on-row .on-name.owner-red-glow{color:#ff4b5e!important;text-shadow:0 0 5px rgba(255,45,70,.8),0 0 12px rgba(255,30,55,.62),0 0 20px rgba(255,30,55,.34);animation:ownerRedGlow 2.8s ease-in-out infinite alternate}
 #onlineModal .on-row .on-tag{margin-left:auto;flex:0 0 auto;padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-size:10px;letter-spacing:.8px}
 #onlineModal .on-row .on-tag.owner{color:#9fc5ff;border-color:rgba(85,155,255,.4);background:rgba(45,115,255,.12)}
 #onlineModal .on-row .on-tag.member{color:#d8e2ef}
@@ -651,17 +655,6 @@ body.site-locked>#bgCanvas{visibility:visible!important;pointer-events:none!impo
 
 </div>
 
-<div class="modal" id="confirmLogoutModal" style="z-index:10500">
-  <div class="modal-card">
-    <h2 id="logoutConfirmTitle">Logout?</h2>
-    <p id="logoutConfirmText">Are you sure you want to logout?</p>
-    <div class="row">
-      <button class="danger" onclick="confirmLogout(true)">Yes, Logout</button>
-      <button class="secondary" onclick="confirmLogout(false)">No, Cancel</button>
-    </div>
-  </div>
-</div>
-
 <div class="modal" id="contactModal">
   <div class="modal-card">
     <h2>Contact / Feedback</h2>
@@ -709,6 +702,11 @@ body.site-locked>#bgCanvas{visibility:visible!important;pointer-events:none!impo
     <div class="profile-detail"><span>Account name</span><b id="profileName"></b></div>
     <div class="profile-detail"><span>Email address</span><b id="profileEmail"></b></div>
     <button class="danger" id="profileLogout" style="width:100%;margin-top:28px" onclick="userLogout()">Logout Account</button>
+    <div id="profileLogoutConfirm" class="profile-logout-confirm" style="display:none" role="dialog" aria-live="polite">
+      <b>Logout account?</b>
+      <p>Are you sure you want to logout from this account?</p>
+      <div class="row"><button type="button" class="danger" onclick="confirmLogout(true)">Yes, Logout</button><button type="button" class="secondary" onclick="confirmLogout(false)">Cancel</button></div>
+    </div>
   </div>
 </section>
 <div id="commentDeleteModal" class="modal comment-delete-modal" style="display:none;z-index:18000" role="dialog" aria-modal="true" aria-labelledby="commentDeleteTitle">
@@ -1356,7 +1354,7 @@ function openAuth(mode){document.body.classList.add('auth-open');const login=mod
 function closeSignUp(){document.getElementById('signupModal').style.display='none';document.body.classList.remove('auth-open')}
 function applyUserUI(){const user=currentUser(),sign=document.getElementById('mSignUp'),logout=document.getElementById('mUserLogout'),profile=document.getElementById('mProfile');if(user){sign.style.display='none';profile.style.display='';if(logout)logout.style.display=''}else{sign.style.display='';sign.textContent='Sign Up / Login';profile.style.display='none';if(logout)logout.style.display='none'}applyOwnerUI()}
 function suMsg(t,type){const e=document.getElementById('suMsg');e.textContent=t;e.className=t?type:''}
-function userLogout(){logoutTarget='user';{const t=document.getElementById('logoutConfirmTitle'),x=document.getElementById('logoutConfirmText');if(t)t.textContent='Logout Account?';if(x)x.textContent='Are you sure you want to logout?'}document.getElementById('confirmLogoutModal').style.display='block'}
+function userLogout(){if(!currentUser()){toast('No account is currently logged in.');return}const bar=document.getElementById('profileLogoutConfirm');if(bar)bar.style.display='block';const b=document.getElementById('profileLogout');if(b)b.style.display='none';logoutTarget='user'}
 async function sendSignUp(){const mode=document.getElementById('signupModal').dataset.mode||'signup',name=document.getElementById('suName').value.trim(),email=document.getElementById('suEmail').value.trim().toLowerCase(),password=document.getElementById('suPassword').value;if(!email){suMsg('Enter your email.','err');return}if(mode==='signup'&&!name){suMsg('Enter your name.','err');return}if(password.length<8){suMsg('Password must be at least 8 characters.','err');return}if(!turnstileToken){suMsg('Complete Cloudflare verification first.','err');return}const b=document.getElementById('suSend');b.disabled=true;try{const d=await fetch(API_BASE_URL+(mode==='signup'?'/api/auth/signup':'/api/auth/login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,password,turnstile_token:turnstileToken})});const out=await d.json();if(!d.ok)throw new Error(out.error||'Authentication failed.');out.user.role=out.user.role==='owner'?'owner':'user';localStorage.setItem('7block_api_token',out.token);localStorage.setItem('7block_user_session',JSON.stringify(out.user));try{const a=JSON.parse(localStorage.getItem('7block_known_emails')||'[]');if(!a.includes(out.user.email))a.push(out.user.email);localStorage.setItem('7block_known_emails',JSON.stringify(a))}catch(e){}closeSignUp();applyUserUI();await loadProjects();showAuthSuccess(out.user,out.user.role==='owner'?'Owner account login successful':(mode==='signup'?'Account created successfully':'Login successful'))}catch(e){suMsg(e.message,'err');if(window.turnstile&&turnstileWidgetId!==null)turnstile.reset(turnstileWidgetId);turnstileToken=''}finally{b.disabled=false}}
 function applyOwnerUI(){
   updateDemoBtn();
@@ -1381,34 +1379,23 @@ function togglePlusMenu(e){if(e)e.stopPropagation();openNewProject()}
 function closePlusMenu(){const m=document.getElementById("plusMenu");if(m)m.style.display="none"}
 let logoutTarget="";
 async function confirmLogout(yes){
-  document.getElementById("confirmLogoutModal").style.display="none";
-  if(!yes){logoutTarget="";return}
-  if(logoutTarget==="user"){
-    const oldUser=currentUser();
-    const oldToken=localStorage.getItem("7block_api_token")||"";
-    const leaveBody={guest_id:guestId(),email:oldUser&&oldUser.email?oldUser.email:null,user_id:oldUser&&oldUser.id?oldUser.id:null};
-    // Tell the presence service to remove this browser/account before clearing credentials.
-    try{
-      await fetch(API_BASE_URL+"/api/presence/leave",{
-        method:"POST",keepalive:true,
-        headers:{"Content-Type":"application/json",...(oldToken?{Authorization:"Bearer "+oldToken}:{})},
-        body:JSON.stringify(leaveBody)
-      });
-    }catch(e){
-      try{navigator.sendBeacon(API_BASE_URL+"/api/presence/leave",new Blob([JSON.stringify(leaveBody)],{type:"text/plain"}))}catch(_){}
-    }
-    try{
-      localStorage.removeItem("7block_user_session");
-      localStorage.removeItem("7block_api_token");
-      localStorage.removeItem(DEMO_KEY);
-      sessionStorage.removeItem("7block_user_session");
-    }catch(e){}
-    closeUpload();closeProjectDetail();closeProfile();closeMenu();closePlusMenu();
-    applyUserUI();
-    await loadProjects();
-    await presencePing();
-  }
+  const bar=document.getElementById("profileLogoutConfirm"),button=document.getElementById("profileLogout");
+  if(bar)bar.style.display="none";
+  if(!yes){logoutTarget="";if(button)button.style.display="";return}
+  if(logoutTarget!=="user")return;
+  const oldUser=currentUser(),oldToken=localStorage.getItem("7block_api_token")||"";
+  const leaveBody={guest_id:guestId(),email:oldUser&&oldUser.email?oldUser.email:null,user_id:oldUser&&oldUser.id?oldUser.id:null};
+  try{
+    await fetch(API_BASE_URL+"/api/presence/leave",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",...(oldToken?{Authorization:"Bearer "+oldToken}:{})},body:JSON.stringify(leaveBody)});
+  }catch(e){try{navigator.sendBeacon(API_BASE_URL+"/api/presence/leave",new Blob([JSON.stringify(leaveBody)],{type:"text/plain"}))}catch(_){}}
+  try{localStorage.removeItem("7block_user_session");localStorage.removeItem("7block_api_token");localStorage.removeItem(DEMO_KEY);sessionStorage.removeItem("7block_user_session")}catch(e){}
   logoutTarget="";
+  closeUpload();closeProjectDetail();closeMenu();closePlusMenu();
+  applyUserUI();
+  await loadProjects();
+  await presencePing();
+  closeProfile();
+  toast("You are logged out.");
 }
 function toggleMenu(e){e.stopPropagation();closePlusMenu();presencePing();const m=document.getElementById("menu");m.style.display=m.style.display==="block"?"none":"block"}
 function closeMenu(){document.getElementById("menu").style.display="none"}
@@ -1442,8 +1429,10 @@ function renderOnline(){
     const row=document.createElement("div");row.className="on-row";
     const dot=document.createElement("span");dot.className="on-dot";
     const nm=document.createElement("span");nm.className="on-name";nm.textContent=u&&u.name?u.name:"Guest";
+    if(u&&u.ownerColor==="red")nm.classList.add("owner-red-glow");
+    else if(u&&u.ownerColor==="blue")nm.classList.add("owner-glow");
     const tg=document.createElement("span");tg.className="on-tag "+(u&&u.owner?"owner":(u&&u.member?"member":"guest"));
-    tg.textContent=u&&u.owner?"ONLINE":(u&&u.member?"MEMBER":"GUEST");
+    tg.textContent=u&&u.owner?"OWNER":(u&&u.member?"MEMBER":"GUEST");
     row.append(dot,nm,tg);box.appendChild(row);
   });
 }
