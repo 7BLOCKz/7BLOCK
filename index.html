@@ -204,7 +204,7 @@ button .ico{flex:0 0 auto}
 #cDrawer .cd-send::before,#cDrawer .cd-send::after{display:none}
 #cDrawer .cd-send:disabled{opacity:.3;cursor:default}
 
-html,body{overscroll-behavior-y:contain}
+html,body{overscroll-behavior-y:auto;touch-action:pan-y}
 .refresh-confirm-modal{align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .refresh-confirm-card p{color:rgba(255,255,255,.72);margin:10px 0 16px}
 /* ===== No-internet screen ===== */
@@ -387,7 +387,7 @@ header.scrolled .plus-wrap{top:4px}
 .pd-btn svg{width:16px;height:16px}
 .pd-title{margin:0;text-align:center;font-size:20px;font-weight:800;line-height:1.2;overflow-wrap:anywhere;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.pd-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pd-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch}
 .pd-main{max-width:640px;margin:0 auto;padding:16px 16px calc(34px + env(safe-area-inset-bottom,0px));
   display:flex;flex-direction:column}
 .pd-img{display:block;width:100%;max-height:52vh;object-fit:contain;border-radius:18px;background:#050608;
@@ -472,6 +472,13 @@ header.scrolled .plus-wrap{top:4px}
 #pdRefreshWidget{width:100%;max-width:304px;min-width:0;min-height:65px;margin:8px auto 0;display:flex;align-items:center;justify-content:center;overflow:visible;box-sizing:border-box}
 .cf-turnstile-wrap,#turnstileWidget,#siteGateWidget{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:visible}
 .cf-turnstile-wrap iframe,#turnstileWidget iframe,#siteGateWidget iframe,#pdRefreshWidget iframe{max-width:100%!important;box-sizing:border-box}
+
+/* Full-screen project view: home content is hidden, shared animated canvas remains visible. */
+body.project-open>header,body.project-open>main{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+body.project-open>#bgCanvas{visibility:visible!important;z-index:0!important}
+body.project-open>#projectDetail{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+body.project-open .pd-scroll{overscroll-behavior-y:auto}
+
 /* ===== Full-screen profile and branded account dialogs ===== */
 .profile-fullscreen{padding:0!important;overflow:auto;background:rgba(0,0,0,.10)!important;backdrop-filter:none;-webkit-backdrop-filter:none}
 body.profile-open>header,body.profile-open>main,body.profile-open>#projectDetail,body.profile-open>#pdScrim,body.profile-open>#pdSheet,body.profile-open>#cScrim,body.profile-open>#cDrawer,body.profile-open>#socialScrim,body.profile-open>#socialDrawer,body.profile-open>#siteGate,body.profile-open>.modal:not(#profilePage){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
@@ -493,8 +500,27 @@ body.profile-open>#profilePage{visibility:visible!important;opacity:1!important;
 /* Keep Cloudflare's 300px challenge fully inside narrow and desktop layouts. */
 .cf-turnstile-wrap{max-width:100%;overflow:visible!important;padding-inline:2px}.cf-turnstile-wrap>div{width:100%;max-width:304px;min-width:0!important;margin-inline:auto;overflow:visible!important}.cf-turnstile-wrap iframe,#siteGateWidget iframe,#onlineVerifyWidget iframe{max-width:100%!important}
 #siteGate .gate-card{width:min(100%,460px);max-width:calc(100vw - 28px);overflow:visible;padding-inline:clamp(12px,4vw,24px)}
-#siteGateWidget{width:100%;max-width:304px;margin-inline:auto;overflow:visible!important}
+#siteGateWidget{display:block;width:calc(100% - 2px);max-width:304px;min-width:0;margin:0 auto;overflow:visible!important;box-sizing:border-box;border:1px solid rgba(255,255,255,.86);border-radius:4px;padding:0 1px 1px 0}
+#siteGateWidget>div{max-width:100%!important;min-width:0!important;margin:0 auto!important;box-sizing:border-box}
+#siteGateWidget iframe{display:block;max-width:100%!important;width:100%!important;min-width:0!important;border:0!important;box-sizing:border-box}
 @media(min-width:700px){.profile-page-card{padding-top:100px}.profile-detail{padding:22px 24px}}
+
+/* Full-screen Online page with individually boxed member rows. */
+body.online-open>header,body.online-open>main,body.online-open>#projectDetail,body.online-open>#pdScrim,body.online-open>#pdSheet,body.online-open>#cScrim,body.online-open>#cDrawer,body.online-open>#socialScrim,body.online-open>#socialDrawer,body.online-open>#siteGate,body.online-open>.modal:not(#onlineModal){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+body.online-open>#bgCanvas{visibility:visible!important;z-index:0!important}
+body.online-open>#onlineModal{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+#onlineModal.online-fullscreen{position:fixed;inset:0;padding:0;overflow:hidden;background:rgba(0,0,0,.10);backdrop-filter:none;-webkit-backdrop-filter:none}
+#onlineModal.online-fullscreen>.sheet-card{width:100%;max-width:none;height:100dvh;min-height:100vh;margin:0;padding:calc(16px + env(safe-area-inset-top,0px)) clamp(14px,4vw,42px) calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:0;background:rgba(0,0,0,.12);box-shadow:none}
+#onlineModal .sheet-head{flex:0 0 auto;padding:6px 0 14px;border-bottom:1px solid rgba(255,255,255,.15)}
+#onlineModal #onlineVerify{flex:0 0 auto;padding:12px 0}
+#onlineModal #onList{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;padding:8px 2px 20px}
+#onlineModal .on-row{display:flex;align-items:center;gap:10px;margin:8px 0;padding:14px 15px;border:1px solid rgba(220,232,255,.16);border-radius:14px;background:rgba(10,15,24,.48);box-shadow:inset 0 1px rgba(255,255,255,.035)}
+#onlineModal .on-row .on-name{min-width:0;overflow-wrap:anywhere;font-weight:650}
+#onlineModal .on-row .on-tag{margin-left:auto;flex:0 0 auto;padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-size:10px;letter-spacing:.8px}
+#onlineModal .on-row .on-tag.owner{color:#9fc5ff;border-color:rgba(85,155,255,.4);background:rgba(45,115,255,.12)}
+#onlineModal .on-row .on-tag.member{color:#d8e2ef}
+#onlineModal .on-row .on-tag.guest{color:#b8bec8}
+
 /* ===== Toast ===== */
 #toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:20000;transform:translate(-50%,20px);max-width:86vw;padding:11px 18px;border-radius:999px;
   background:rgba(18,19,24,.96);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
@@ -734,9 +760,6 @@ body.site-locked>#bgCanvas{visibility:visible!important;pointer-events:none!impo
   <p class="pubnote" id="dmNote"></p>
   <div id="dmList"></div>
 </div></div>
-<div id="refreshConfirm" class="modal refresh-confirm-modal" style="display:none;z-index:25000" role="dialog" aria-modal="true" aria-labelledby="refreshConfirmTitle">
-  <div class="modal-card refresh-confirm-card"><h2 id="refreshConfirmTitle">Refresh 7BLOCK?</h2><p>Do you want to refresh this page?</p><div class="row"><button type="button" class="secondary auth-action" onclick="confirmSiteRefresh()">Refresh</button><button type="button" class="secondary" onclick="cancelSiteRefresh()">Cancel</button></div></div>
-</div>
 <div id="netScreen" role="alert" aria-live="assertive">
   <div class="net-ico"><svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l22 22"/><path d="M16.72 11.06A10.9 10.9 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.9 15.9 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></svg></div>
   <h2>No Internet Connection</h2>
@@ -1035,7 +1058,7 @@ async function openProjectDetail(p){
     try{const d=await apiRequest('/api/projects/'+encodeURIComponent(p.id)+'/like',{method:'POST',body:'{}'});document.getElementById('detailLikeN').textContent=fmtNum(d.likes||0);syncCardStats(p.id,{likes:d.likes||0});document.getElementById('detailLike').classList.toggle('liked',!!d.liked)}
     catch(e){alert(e.message)}
   };
-  pg.style.display='flex';document.body.style.overflow='hidden';
+  pg.style.display='flex';document.body.classList.add('project-open');document.body.style.overflow='';
   const sc=document.getElementById('pdScroll');if(sc)sc.scrollTop=0;
   const want='#project='+encodeURIComponent(p.id);
   if(!pdPushed&&location.hash!==want){try{history.pushState({pd:1},'',location.href.split('#')[0]+want);pdPushed=true}catch(e){}}
@@ -1048,7 +1071,7 @@ async function refreshDetail(){
 function manageActiveProject(){const p=activeDetailProject;if(!p||!ownerActive())return;closeProjectDetail();editProject(p.id)}
 function closeProjectDetail(fromPop){
   const pg=document.getElementById('projectDetail');if(!pg||pg.style.display==='none')return;
-  pg.style.display='none';document.body.style.overflow='';pdCloseSheet();activeDetailProject=null;closeComments();
+  pg.style.display='none';document.body.classList.remove('project-open');document.body.style.overflow='';pdCloseSheet();activeDetailProject=null;closeComments();
   if(pdPushed&&fromPop!==true){pdPushed=false;try{history.back()}catch(e){}}
   else{pdPushed=false;if(/^#project=/.test(location.hash)){try{history.replaceState(null,'',location.href.split('#')[0])}catch(e){}}}
 }
@@ -1418,10 +1441,10 @@ function renderOnline(){
   list.forEach(u=>{
     const row=document.createElement("div");row.className="on-row";
     const dot=document.createElement("span");dot.className="on-dot";
-    const nm=document.createElement("span");nm.textContent=u&&u.name?u.name:"Guest";
-    row.append(dot,nm);
-    if(!(u&&u.name)){const tg=document.createElement("span");tg.className="on-tag";tg.textContent="Online";row.appendChild(tg)}
-    box.appendChild(row);
+    const nm=document.createElement("span");nm.className="on-name";nm.textContent=u&&u.name?u.name:"Guest";
+    const tg=document.createElement("span");tg.className="on-tag "+(u&&u.owner?"owner":(u&&u.member?"member":"guest"));
+    tg.textContent=u&&u.owner?"ONLINE":(u&&u.member?"MEMBER":"GUEST");
+    row.append(dot,nm,tg);box.appendChild(row);
   });
 }
 let onlineVerifyWidgetId=null,onlineVerifyBusy=false;
@@ -1453,22 +1476,15 @@ async function refreshOnline(manual){
   }catch(e){if(status)status.textContent=e.message}
 }
 function openOnline(){
-  document.getElementById("onlineModal").style.display="block";renderOnline();presencePing();
+  const modal=document.getElementById("onlineModal");modal.classList.add("online-fullscreen");modal.style.display="block";document.body.classList.add("online-open");document.body.style.overflow="";renderOnline();presencePing();
   clearInterval(onlineTimer);onlineTimer=setInterval(presencePing,15000);
 }
-function closeOnline(){document.getElementById("onlineModal").style.display="none";clearInterval(onlineTimer)}
+function closeOnline(){document.getElementById("onlineModal").style.display="none";document.getElementById("onlineModal").classList.remove("online-fullscreen");document.body.classList.remove("online-open");document.body.style.overflow="";clearInterval(onlineTimer)}
 setInterval(presencePing,25000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)presencePing()});
 window.addEventListener("pagehide",()=>{try{if(!demoOn())navigator.sendBeacon(API_BASE_URL+"/api/presence/leave",new Blob([JSON.stringify({guest_id:guestId()})],{type:"text/plain"}))}catch(e){}});
 
-/* Browser refresh/close confirmation is browser-controlled; touch pull-down uses the branded dialog below. */
-window.addEventListener("beforeunload",function(e){if(window.__7blockAllowUnload)return;e.preventDefault();e.returnValue="Do you want to refresh 7BLOCK?";return e.returnValue});
-let sitePullStartY=null,sitePullActive=false;
-function cancelSiteRefresh(){const m=document.getElementById("refreshConfirm");if(m)m.style.display="none";sitePullStartY=null;sitePullActive=false}
-function confirmSiteRefresh(){cancelSiteRefresh();window.__7blockAllowUnload=true;location.reload()}
-document.addEventListener("touchstart",e=>{if(window.scrollY>2||!e.touches||e.touches.length!==1)return;const t=e.target;if(t&&t.closest&&t.closest(".pd-scroll,.ps-list,.clist,.sd-comments,.modal,.menu,#plusMenu,input,textarea,select,button,a"))return;sitePullStartY=e.touches[0].clientY;sitePullActive=true},{passive:true});
-document.addEventListener("touchmove",e=>{if(!sitePullActive||sitePullStartY===null||!e.touches||e.touches.length!==1)return;const dy=e.touches[0].clientY-sitePullStartY;if(dy>92&&window.scrollY<=2){e.preventDefault();const m=document.getElementById("refreshConfirm");if(m)m.style.display="flex";sitePullActive=false;sitePullStartY=null}},{passive:false});
-document.addEventListener("touchend",()=>{sitePullActive=false;sitePullStartY=null},{passive:true});
+/* Native browser pull-to-refresh is intentionally enabled; no custom touch interception. */
 /* ---------- Internet connection screen ---------- */
 function updateNet(){
   document.getElementById("netScreen").classList.toggle("show",!navigator.onLine);
