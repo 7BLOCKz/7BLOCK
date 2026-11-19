@@ -283,7 +283,7 @@ button .ico{flex:0 0 auto}
   box-shadow:inset 0 1px 1px rgba(255,255,255,.16),inset 0 -1px 1px rgba(255,255,255,.10),0 5px 18px rgba(0,0,0,.32)!important;
   border-color:rgba(255,255,255,.28)!important;
 }
-body.auth-open header,body.auth-open main,body.auth-open #cDrawer,body.auth-open #cScrim,body.auth-open #socialDrawer,body.auth-open #socialScrim,body.auth-open #pdSheet,body.auth-open #pdScrim,body.auth-open #projectDetail,body.auth-open #deleteModal{
+body.auth-open header,body.auth-open main,body.auth-open #cDrawer,body.auth-open #cScrim,body.auth-open #socialDrawer,body.auth-open #socialScrim,body.auth-open #pdSheet,body.auth-open #pdScrim,body.auth-open #deleteModal{
   visibility:hidden!important;opacity:0!important;pointer-events:none!important;
 }
 body.auth-open #signupModal{
@@ -946,7 +946,7 @@ async function openProjectDetail(p){
     if(p.remote)apiRequest('/api/projects/'+encodeURIComponent(p.id)+'/download',{method:'POST',body:'{}'}).then(refreshDetail).catch(()=>{});
   };
   document.getElementById('detailLike').onclick=async()=>{
-    const u=currentUser();if(!u){alert('Please Sign Up / Login first.');return}
+    const u=currentUser();if(!u){openAuth('login');return}
     try{const d=await apiRequest('/api/projects/'+encodeURIComponent(p.id)+'/like',{method:'POST',body:'{}'});document.getElementById('detailLikeN').textContent=fmtNum(d.likes||0);syncCardStats(p.id,{likes:d.likes||0});document.getElementById('detailLike').classList.toggle('liked',!!d.liked)}
     catch(e){alert(e.message)}
   };
@@ -998,7 +998,7 @@ async function refreshProjectSocial(id,likeBtn,commentBtn){
   }catch(e){}
 }
 async function toggleProjectLike(id,btn){
-  const u=currentUser();if(!u){alert("Please Sign Up / Login first.");return}
+  const u=currentUser();if(!u){openAuth("login");return}
   btn.disabled=true;
   try{const d=await apiRequest("/api/projects/"+encodeURIComponent(id)+"/like",{method:"POST",body:"{}"});btn.textContent=(d.liked?"♥":"♡")+" Like · "+d.likes;btn.classList.toggle("liked",!!d.liked)}
   catch(e){alert(e.message)}
