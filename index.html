@@ -524,6 +524,10 @@ body.online-open>#onlineModal{visibility:visible!important;opacity:1!important;p
 #onlineModal .on-row .on-tag.owner{color:#9fc5ff;border-color:rgba(85,155,255,.4);background:rgba(45,115,255,.12)}
 #onlineModal .on-row .on-tag.member{color:#d8e2ef}
 #onlineModal .on-row .on-tag.guest{color:#b8bec8}
+body.watchtime-open>header,body.watchtime-open>main,body.watchtime-open>#projectDetail,body.watchtime-open>#pdScrim,body.watchtime-open>#pdSheet,body.watchtime-open>#cScrim,body.watchtime-open>#cDrawer,body.watchtime-open>#socialScrim,body.watchtime-open>#socialDrawer,body.watchtime-open>#siteGate,body.watchtime-open>.modal:not(#watchTimeModal){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+body.watchtime-open>#watchTimeModal{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+body.admin-activity-open>header,body.admin-activity-open>main,body.admin-activity-open>#projectDetail,body.admin-activity-open>#pdScrim,body.admin-activity-open>#pdSheet,body.admin-activity-open>#cScrim,body.admin-activity-open>#cDrawer,body.admin-activity-open>#socialScrim,body.admin-activity-open>#socialDrawer,body.admin-activity-open>#siteGate,body.admin-activity-open>.modal:not(#adminActivityModal){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+body.admin-activity-open>#adminActivityModal{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 
 /* ===== Toast ===== */
 #toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));z-index:20000;transform:translate(-50%,20px);max-width:86vw;padding:11px 18px;border-radius:999px;
@@ -630,6 +634,14 @@ html body.auth-open>#signupModal{visibility:visible!important;opacity:1!importan
 @media(prefers-reduced-motion:reduce){.cm-meta b.owner-glow,.sd-comment .owner-glow,#profileName.owner-red-glow,.cm-meta b.owner-red-glow,.sd-comment .owner-red-glow{animation:none}}
 </style>
 
+
+<style id="7block-watchtime-styles">
+.watchtime-card{max-height:calc(100dvh - 24px);overflow:hidden;display:flex;flex-direction:column}
+.watchtime-card .sheet-head{flex:0 0 auto}.watchtime-list{min-height:0;overflow-y:auto;padding:8px 2px 20px;-webkit-overflow-scrolling:touch}
+.wt-row{display:flex;align-items:center;gap:11px;padding:13px 12px;margin:8px 0;border:1px solid rgba(220,232,255,.15);border-radius:14px;background:rgba(10,15,24,.48)}
+.wt-rank{width:28px;flex:0 0 28px;text-align:center;font-weight:800;color:#cbd5e1}.wt-main{min-width:0;flex:1}.wt-name{font-weight:750;overflow-wrap:anywhere}.wt-sub{font-size:11px;color:#aeb8c7;margin-top:4px;overflow-wrap:anywhere}.wt-time{font-size:13px;font-weight:800;white-space:nowrap;text-align:right}.wt-owner{border-color:rgba(255,190,80,.4);background:rgba(120,80,20,.13)}.wt-dot{width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#ef4444;box-shadow:0 0 7px rgba(239,68,68,.45)}.wt-dot.online{background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.7)}.wt-status{font-size:10px;font-weight:800;letter-spacing:.5px}.wt-status.online{color:#4ade80}.wt-status.offline{color:#f87171}
+</style>
+
 </head>
 <body class="site-locked">
 <div id="siteGate" role="dialog" aria-modal="true" aria-labelledby="siteGateTitle">
@@ -648,6 +660,8 @@ html body.auth-open>#signupModal{visibility:visible!important;opacity:1!importan
     <div class="menu" id="menu">
       <button class="secondary auth-entry" id="mSignUp" onclick="closeMenu();openAuth('signup')">Sign Up / Login</button><button class="secondary" id="mProfile" style="display:none" onclick="closeMenu();openProfile()">Profile</button>
       <button class="secondary" id="mOnline" onclick="closeMenu();openOnline()">Online Users · <span id="mOnlineN">–</span></button>
+      <button class="secondary" id="mWatchTime" onclick="closeMenu();openWatchTime()">Watch Time</button>
+      <button class="secondary" id="mAdminActivity" style="display:none" onclick="closeMenu();openAdminActivity()">Admin Activity</button>
       <button class="secondary" id="mDeleted" style="display:none" onclick="closeMenu();openDeleted()">Deleted Projects</button>
     </div>
   </div>
@@ -717,6 +731,13 @@ html body.auth-open>#signupModal{visibility:visible!important;opacity:1!importan
     <div id="authNameWrap"><label>Name</label><input id="suName" placeholder="Your name" autocomplete="name"></div>
     <label>Email</label>
     <input id="suEmail" type="email" placeholder="yourname@gmail.com" autocomplete="email">
+    <div id="signupOtpArea" style="display:none;margin:10px 0 14px">
+      <button type="button" class="secondary auth-action" id="suOtpSend" onclick="sendSignupOtp()">Send email code</button>
+      <label for="suOtpCode" style="display:block;margin-top:10px">Email verification code</label>
+      <input id="suOtpCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" autocomplete="one-time-code">
+      <button type="button" class="secondary auth-action" id="suOtpVerify" onclick="verifySignupOtp()" style="margin-top:8px">Verify email</button>
+      <p class="pubnote" id="suOtpStatus" style="margin:6px 0 0">Verify your email before creating your account.</p>
+    </div>
     <div id="authPasswordWrap"><label for="suPassword">Password</label><div class="password-row"><input id="suPassword" type="password" placeholder="At least 8 characters" autocomplete="new-password"><button type="button" id="togglePassword" class="password-toggle" aria-label="Show password" aria-pressed="false" onclick="togglePasswordVisibility()">Show</button></div></div>
     <p class="pubnote" id="authLoginHint" style="display:none">Use the same email and password you registered with.</p>
     <div class="cf-turnstile-wrap" style="margin:16px auto;min-height:76px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center">
@@ -788,6 +809,16 @@ html body.auth-open>#signupModal{visibility:visible!important;opacity:1!importan
   <div class="sheet-head"><h2>Online Users · <span id="onN">0</span></h2><div class="btns"><button class="secondary" onclick="refreshOnline(true)">⟳ Refresh</button><button class="secondary" aria-label="Close" onclick="closeOnline()">✕</button></div></div>
   <div id="onlineVerify"><div id="onlineVerifyStatus">Complete Cloudflare verification to refresh online users.</div><div id="onlineVerifyWidget"></div></div>
   <div id="onList"></div>
+</div></div>
+<div class="modal" id="watchTimeModal" style="z-index:9600"><div class="modal-card sheet-card watchtime-card">
+  <div class="sheet-head"><h2>Watch Time · <span id="wtTotalUsers">0</span> Users</h2><div class="btns"><button class="secondary" onclick="loadWatchTime()">⟳ Refresh</button><button class="secondary" aria-label="Close" onclick="closeWatchTime()">✕</button></div></div>
+  <p class="pubnote">Total time spent online on 7BLOCK. Owners always stay at the top.</p>
+  <div id="wtList" class="watchtime-list"></div>
+</div></div>
+<div class="modal" id="adminActivityModal" style="z-index:9700"><div class="modal-card sheet-card watchtime-card">
+  <div class="sheet-head"><h2>Admin Activity · User Last Seen</h2><div class="btns"><button class="secondary" onclick="loadAdminActivity()">⟳ Refresh</button><button class="secondary" aria-label="Close" onclick="closeAdminActivity()">✕</button></div></div>
+  <p class="pubnote">Live account status and the last recorded online date/time for every registered user.</p>
+  <div id="adminActivityList" class="watchtime-list"></div>
 </div></div>
 <div class="modal" id="deletedModal" style="z-index:9500"><div class="modal-card sheet-card">
   <div class="sheet-head"><h2>Deleted Projects</h2><div class="btns"><button class="secondary" aria-label="Close" onclick="closeDeleted()">✕</button></div></div>
@@ -1336,6 +1367,7 @@ function sessionUser(){return lsJSON("7block_user_session",null)}
 function suMsg(t,type){const m=document.getElementById("suMsg");m.textContent=t;m.className=t?type:""}
 function userAccounts(){const a=lsJSON("7block_users",[]);return Array.isArray(a)?a:[]}
 function saveUserAccounts(a){localStorage.setItem("7block_users",JSON.stringify(a))}
+document.addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('suEmail');if(e)e.addEventListener('input',()=>{signupEmailVerified=false;const s=document.getElementById('suOtpStatus');if(s)s.textContent='Email changed. Verify this email address.';});});
 function openAuth(mode){
   document.body.classList.add("auth-open");
   const login=mode==="login";
@@ -1440,6 +1472,7 @@ function loadTurnstile(){
   });
 }
 let suVerified=false;
+let signupEmailVerified=false;
 async function mountTurnstile(){
   turnstileToken="";suVerified=false;
   const box=document.getElementById("turnstileWidget");if(!box)return;
@@ -1448,15 +1481,18 @@ async function mountTurnstile(){
     onFail:m=>{suVerified=false;turnstileToken="";suMsg(m,"err")}
   });
 }
-function openAuth(mode){document.body.classList.add('auth-open');const login=mode==='login';document.getElementById('authTitle').textContent=login?'Login':'Sign Up';document.getElementById('authNote').textContent=login?'Login to your 7BLOCK account':'Create your 7BLOCK account';document.getElementById('authNameWrap').style.display=login?'none':'block';document.getElementById('authLoginHint').style.display=login?'block':'none';document.getElementById('suPassword').autocomplete=login?'current-password':'new-password';document.getElementById('suPassword').value='';document.getElementById('suSend').textContent=login?'Login':'Create Account';document.getElementById('authBottom').innerHTML=login?`Don't have an account? <a href="#" onclick="event.preventDefault();openAuth('signup')" style="color:#fff">Sign Up</a>`:`Already have an account? <a href="#" onclick="event.preventDefault();openAuth('login')" style="color:#fff">Login</a>`;document.getElementById('suName').value='';document.getElementById('suEmail').value='';suMsg('');gErr('');document.getElementById('signupModal').dataset.mode=mode;document.getElementById('signupModal').style.display='block';mountTurnstile();}
+document.addEventListener('DOMContentLoaded',()=>{const e=document.getElementById('suEmail');if(e)e.addEventListener('input',()=>{signupEmailVerified=false;const s=document.getElementById('suOtpStatus');if(s)s.textContent='Email changed. Verify this email address.';});});
+function openAuth(mode){document.body.classList.add('auth-open');const login=mode==='login';signupEmailVerified=false;document.getElementById('signupOtpArea').style.display=login?'none':'block';document.getElementById('suOtpCode').value='';document.getElementById('suOtpStatus').textContent='Verify your email before creating your account.';document.getElementById('authTitle').textContent=login?'Login':'Sign Up';document.getElementById('authNote').textContent=login?'Login to your 7BLOCK account':'Create your 7BLOCK account';document.getElementById('authNameWrap').style.display=login?'none':'block';document.getElementById('authLoginHint').style.display=login?'block':'none';document.getElementById('suPassword').autocomplete=login?'current-password':'new-password';document.getElementById('suPassword').value='';document.getElementById('suSend').textContent=login?'Login':'Create Account';document.getElementById('authBottom').innerHTML=login?`Don't have an account? <a href="#" onclick="event.preventDefault();openAuth('signup')" style="color:#fff">Sign Up</a>`:`Already have an account? <a href="#" onclick="event.preventDefault();openAuth('login')" style="color:#fff">Login</a>`;document.getElementById('suName').value='';document.getElementById('suEmail').value='';suMsg('');gErr('');document.getElementById('signupModal').dataset.mode=mode;document.getElementById('signupModal').style.display='block';mountTurnstile();}
 function closeSignUp(){document.getElementById('signupModal').style.display='none';document.body.classList.remove('auth-open')}
 function applyUserUI(){const user=currentUser(),sign=document.getElementById('mSignUp'),logout=document.getElementById('mUserLogout'),profile=document.getElementById('mProfile');if(user){sign.style.display='none';profile.style.display='';if(logout)logout.style.display=''}else{sign.style.display='';sign.textContent='Sign Up / Login';profile.style.display='none';if(logout)logout.style.display='none'}applyOwnerUI()}
 function suMsg(t,type){const e=document.getElementById('suMsg');e.textContent=t;e.className=t?type:''}
 function userLogout(){if(!currentUser()){toast('No account is currently logged in.');return}const bar=document.getElementById('profileLogoutConfirm');if(bar)bar.style.display='block';const b=document.getElementById('profileLogout');if(b)b.style.display='none';logoutTarget='user'}
-async function sendSignUp(){const mode=document.getElementById('signupModal').dataset.mode||'signup',name=document.getElementById('suName').value.trim(),email=document.getElementById('suEmail').value.trim().toLowerCase(),password=document.getElementById('suPassword').value;if(!email){suMsg('Enter your email.','err');return}if(mode==='signup'&&!name){suMsg('Enter your name.','err');return}if(password.length<8){suMsg('Password must be at least 8 characters.','err');return}if(!suVerified||(!turnstileToken&&!SITE_CHECK_TEST_MODE)){suMsg('Complete Cloudflare verification first.','err');return}const b=document.getElementById('suSend');b.disabled=true;try{const d=await fetch(API_BASE_URL+(mode==='signup'?'/api/auth/signup':'/api/auth/login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,password,turnstile_token:turnstileToken})});const out=await d.json();if(!d.ok)throw new Error(out.error||'Authentication failed.');out.user.role=out.user.role==='owner'?'owner':'user';localStorage.setItem('7block_api_token',out.token);localStorage.setItem('7block_user_session',JSON.stringify(out.user));try{const a=JSON.parse(localStorage.getItem('7block_known_emails')||'[]');if(!a.includes(out.user.email))a.push(out.user.email);localStorage.setItem('7block_known_emails',JSON.stringify(a))}catch(e){}closeSignUp();applyUserUI();await loadProjects();showAuthSuccess(out.user,out.user.role==='owner'?'Owner account login successful':(mode==='signup'?'Account created successfully':'Login successful'))}catch(e){suMsg(e.message,'err');mountTurnstile()}finally{b.disabled=false}}
+async function sendSignupOtp(){const email=document.getElementById('suEmail').value.trim().toLowerCase();if(!email){suMsg('Enter your email first.','err');return}if(!suVerified||(!turnstileToken&&!SITE_CHECK_TEST_MODE)){suMsg('Complete Cloudflare verification first.','err');return}const b=document.getElementById('suOtpSend');b.disabled=true;try{const d=await fetch(API_BASE_URL+'/api/auth/otp/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,turnstile_token:turnstileToken})});const out=await d.json();if(!d.ok)throw new Error(out.error||'Could not send code.');document.getElementById('suOtpStatus').textContent=out.message||'Code sent. Check your inbox.';suMsg('Verification code sent to your email.','success');mountTurnstile()}catch(e){suMsg(e.message,'err')}finally{b.disabled=false}}
+async function verifySignupOtp(){const email=document.getElementById('suEmail').value.trim().toLowerCase(),otp=document.getElementById('suOtpCode').value.trim();if(!email||!/^\d{6}$/.test(otp)){suMsg('Enter your email and 6-digit code.','err');return}const b=document.getElementById('suOtpVerify');b.disabled=true;try{const d=await fetch(API_BASE_URL+'/api/auth/otp/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,otp})});const out=await d.json();if(!d.ok)throw new Error(out.error||'Email verification failed.');signupEmailVerified=true;document.getElementById('suOtpStatus').textContent='Email verified successfully.';suMsg('Email verified. You can create your account.','success')}catch(e){signupEmailVerified=false;suMsg(e.message,'err')}finally{b.disabled=false}}
+async function sendSignUp(){const mode=document.getElementById('signupModal').dataset.mode||'signup',name=document.getElementById('suName').value.trim(),email=document.getElementById('suEmail').value.trim().toLowerCase(),password=document.getElementById('suPassword').value;if(!email){suMsg('Enter your email.','err');return}if(mode==='signup'&&!name){suMsg('Enter your name.','err');return}if(mode==='signup'&&!signupEmailVerified){suMsg('Verify your email with the 6-digit code first.','err');return}if(password.length<8){suMsg('Password must be at least 8 characters.','err');return}if(!suVerified||(!turnstileToken&&!SITE_CHECK_TEST_MODE)){suMsg('Complete Cloudflare verification first.','err');return}const b=document.getElementById('suSend');b.disabled=true;try{const d=await fetch(API_BASE_URL+(mode==='signup'?'/api/auth/signup':'/api/auth/login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,password,turnstile_token:turnstileToken})});const out=await d.json();if(!d.ok)throw new Error(out.error||'Authentication failed.');out.user.role=out.user.role==='owner'?'owner':'user';localStorage.setItem('7block_api_token',out.token);localStorage.setItem('7block_user_session',JSON.stringify(out.user));try{const a=JSON.parse(localStorage.getItem('7block_known_emails')||'[]');if(!a.includes(out.user.email))a.push(out.user.email);localStorage.setItem('7block_known_emails',JSON.stringify(a))}catch(e){}closeSignUp();applyUserUI();await loadProjects();showAuthSuccess(out.user,out.user.role==='owner'?'Owner account login successful':(mode==='signup'?'Account created successfully':'Login successful'))}catch(e){suMsg(e.message,'err');mountTurnstile()}finally{b.disabled=false}}
 function applyOwnerUI(){
   updateDemoBtn();
-  {const d=document.getElementById("mDeleted");if(d)d.style.display=ownerActive()?"":"none"}
+  {const d=document.getElementById("mDeleted");if(d)d.style.display=ownerActive()?"":"none";const a=document.getElementById("mAdminActivity");if(a)a.style.display=ownerActive()?"":"none"}
   const active=ownerActive(),pw=document.getElementById("plusWrap");
   if(pw)pw.style.display=active?"block":"none";
   if(!active)closePlusMenu();
@@ -1504,6 +1540,19 @@ applyUserUI();
 try{const a=JSON.parse(localStorage.getItem("7block_known_emails")||"[]");document.getElementById("savedEmails").innerHTML=a.map(x=>`<option value="${String(x).replace(/&/g,"&amp;").replace(/"/g,"&quot;")}">`).join("")}catch(e){}
 loadProjects();
 
+/* ---------- Watch Time leaderboard + owner last-seen activity ---------- */
+let watchTimeData=null,watchTimeTimer=0,adminActivityTimer=0;
+const WATCHTIME_OWNERS=["h51455213@gmail.com","7blockx1@gmail.com"];
+function formatWatchSeconds(value){let n=Math.max(0,Math.floor(Number(value)||0));const d=Math.floor(n/86400);n%=86400;const h=Math.floor(n/3600);n%=3600;const m=Math.floor(n/60);const sec=n%60;return (d?d+"d ":"")+(h? h+"h ":"")+(m?m+"m ":"")+sec+"s"}
+function safeTime(value){if(!value)return "Never online";const d=new Date(value);return isNaN(d.getTime())?"Unknown":d.toLocaleString()}
+async function loadWatchTime(){const box=document.getElementById("wtList");if(!box)return;try{const d=await apiRequest("/api/watchtime");watchTimeData=d;document.getElementById("wtTotalUsers").textContent=d.totalUsers||0;renderWatchTime()}catch(e){box.textContent=e.message}}
+function renderWatchTime(){const box=document.getElementById("wtList");if(!box)return;box.innerHTML="";const users=watchTimeData&&Array.isArray(watchTimeData.users)?watchTimeData.users:[];if(!users.length){box.textContent="No user activity recorded yet.";return}users.forEach((u,i)=>{const row=document.createElement("div");row.className="wt-row"+(u.owner?" wt-owner":"");const rank=document.createElement("span");rank.className="wt-rank";rank.textContent=u.owner?"★":String(i+1);const main=document.createElement("div");main.className="wt-main";const name=document.createElement("div");name.className="wt-name";name.textContent=u.name||u.email||"User";if(u.ownerColor==="red")name.classList.add("owner-red-glow");else if(u.ownerColor==="blue")name.classList.add("owner-glow");const sub=document.createElement("div");sub.className="wt-sub";sub.textContent=u.owner?"OWNER · Always pinned at top":"7BLOCK member";main.append(name,sub);const time=document.createElement("div");time.className="wt-time";const live=Math.max(0,Math.min(35,Math.floor((Date.now()-Number(u.lastPingAt||Date.now()))/1000)));time.textContent=formatWatchSeconds((Number(u.totalSeconds)||0)+(u.online?live:0));row.append(rank,main,time);box.appendChild(row)})}
+async function openWatchTime(){const modal=document.getElementById("watchTimeModal");modal.style.display="block";modal.classList.add("online-fullscreen");document.body.classList.add("watchtime-open");await loadWatchTime();clearInterval(watchTimeTimer);watchTimeTimer=setInterval(async()=>{await loadWatchTime()},15000)}
+function closeWatchTime(){const m=document.getElementById("watchTimeModal");m.style.display="none";m.classList.remove("online-fullscreen");document.body.classList.remove("watchtime-open");clearInterval(watchTimeTimer)}
+async function loadAdminActivity(){const box=document.getElementById("adminActivityList");if(!box)return;if(!ownerActive()){box.textContent="Owner login required.";return}try{const d=await apiRequest("/api/admin/watchtime");box.innerHTML="";(d.users||[]).forEach((u,i)=>{const row=document.createElement("div");row.className="wt-row"+(u.owner?" wt-owner":"");const dot=document.createElement("span");dot.className="wt-dot"+(u.online?" online":"");const main=document.createElement("div");main.className="wt-main";const name=document.createElement("div");name.className="wt-name";name.textContent=(u.name||"User")+(u.owner?" · OWNER":"");const email=document.createElement("div");email.className="wt-sub";email.textContent=u.email||"";const seen=document.createElement("div");seen.className="wt-sub";seen.textContent="Last online: "+safeTime(u.lastSeenAt);main.append(name,email,seen);const status=document.createElement("div");status.className="wt-status "+(u.online?"online":"offline");status.textContent=u.online?"ONLINE":"OFFLINE";row.append(dot,main,status);box.appendChild(row)})}catch(e){box.textContent=e.message}}
+function openAdminActivity(){if(!ownerActive()){toast("Owner login required.");return}const m=document.getElementById("adminActivityModal");m.style.display="block";m.classList.add("online-fullscreen");document.body.classList.add("admin-activity-open");loadAdminActivity();clearInterval(adminActivityTimer);adminActivityTimer=setInterval(loadAdminActivity,15000)}
+function closeAdminActivity(){const m=document.getElementById("adminActivityModal");m.style.display="none";m.classList.remove("online-fullscreen");document.body.classList.remove("admin-activity-open");clearInterval(adminActivityTimer)}
+
 /* ---------- Online users (heartbeat to backend) ---------- */
 let onlineData=null,onlineTimer=0;
 function guestId(){let g="";try{g=localStorage.getItem("7block_gid")||"";if(!g){g="g"+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("7block_gid",g)}}catch(e){g="g"+Math.random().toString(36).slice(2)}return g}
@@ -1516,6 +1565,7 @@ async function presencePing(){
   }catch(e){onlineData=null}
   const n=document.getElementById("mOnlineN");if(n)n.textContent=onlineData?onlineData.count:"–";
   if(document.getElementById("onlineModal").style.display==="block")renderOnline();
+  if(document.getElementById("watchTimeModal").style.display==="block")loadWatchTime();
 }
 function renderOnline(){
   const box=document.getElementById("onList");box.innerHTML="";
