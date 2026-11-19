@@ -475,9 +475,47 @@ header.scrolled .plus-wrap{top:4px}
 .dm-info small{display:block;margin-top:2px;font-size:12px;color:rgba(255,255,255,.55)}
 .dm-row button{flex:0 0 auto;height:36px;padding:0 12px;font-size:13px}
 .dm-pick{display:flex;gap:6px;flex:0 0 auto}
+
+/* ===== Cloudflare startup verification gate ===== */
+body.site-locked{overflow:hidden}
+body.site-locked>header,body.site-locked>main,
+body.site-locked>#socialScrim,body.site-locked>#socialDrawer,
+body.site-locked>.modal,body.site-locked>#netScreen,body.site-locked>.pd-page,
+body.site-locked>#pdScrim,body.site-locked>#pdSheet,body.site-locked>#toast{
+  visibility:hidden!important;pointer-events:none!important
+}
+/* Keep the original animated 7BLOCK network canvas visible behind the gate. */
+body.site-locked>#bgCanvas{visibility:visible!important;pointer-events:none!important;z-index:0!important}
+#siteGate{position:fixed;inset:0;z-index:30000;display:flex;align-items:center;justify-content:center;
+  padding:22px;background:rgba(0,0,0,.12);
+  backdrop-filter:blur(.6px);-webkit-backdrop-filter:blur(.6px);color:#fff}
+#siteGate .gate-card{width:min(100%,430px);padding:28px 22px;text-align:center;border-radius:22px;
+  /* Match the soft glass surface used by 7BLOCK project cards */
+  background:linear-gradient(160deg,rgba(10,11,15,.62),rgba(3,4,6,.56));
+  border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(13px) saturate(125%);
+  backdrop-filter:blur(13px) saturate(125%);
+  box-shadow:0 8px 28px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.08)}
+#siteGate h2{text-shadow:0 1px 10px rgba(0,0,0,.5)}
+#siteGate p,#siteGateStatus{text-shadow:0 1px 7px rgba(0,0,0,.65)}
+#siteGate h2{margin:0 0 10px;font-size:24px}
+#siteGate p{margin:0 auto 16px;max-width:330px;color:#b8bdc8;line-height:1.5;font-size:14px}
+#siteGateWidget{min-height:70px;display:flex;align-items:center;justify-content:center;overflow:visible}
+#siteGateStatus{min-height:22px;margin-top:12px;font-size:13px;color:#cbd5e1}
+#siteGateRetry{display:none;margin:10px auto 0}
+
 </style>
 </head>
-<body>
+<body class="site-locked">
+<div id="siteGate" role="dialog" aria-modal="true" aria-labelledby="siteGateTitle">
+  <div class="gate-card">
+    <h2 id="siteGateTitle">7BLOCK Security Check</h2>
+    <p>Cloudflare is checking your browser. Complete the verification below to continue to 7BLOCK.</p>
+    <div id="siteGateWidget"></div>
+    <div id="siteGateStatus" aria-live="polite">Loading Cloudflare verification…</div>
+    <button id="siteGateRetry" class="primary" type="button" onclick="startSiteVerification()">Try Again</button>
+  </div>
+</div>
 <canvas id="bgCanvas"></canvas>
 
 <header>
@@ -628,6 +666,7 @@ header.scrolled .plus-wrap{top:4px}
 </div>
 
 <script>
+let siteVerified=false,siteTurnstileWidgetId=null,siteGateBusy=false;
 const GAME_FILE="ShadowReno.apk"; // <-- yahan apni game file ka naam/link likhein
 const GAMES=[];
 const WEB3FORMS_KEY="c078f96e-1a61-40a7-9c58-49d7dd8c74ad";
@@ -691,6 +730,7 @@ function toggleDemoOwner(){
   alert(demoOn()?"Demo Owner mode ON.\nTop-right ➕ button se Upload / Edit / Delete test karo. Ye sirf is device par demo hai.":"Demo Owner mode OFF.");
 }
 async function loadProjects(){
+  if(!siteVerified)return;
   try{
     const d=await apiRequest("/api/projects");
     remoteProjects=Array.isArray(d.projects)?d.projects:[];
@@ -1170,10 +1210,34 @@ function renderPlusMenu(){
 function togglePlusMenu(e){if(e)e.stopPropagation();openNewProject()}
 function closePlusMenu(){const m=document.getElementById("plusMenu");if(m)m.style.display="none"}
 let logoutTarget="";
-function confirmLogout(yes){
+async function confirmLogout(yes){
   document.getElementById("confirmLogoutModal").style.display="none";
   if(!yes){logoutTarget="";return}
-  if(logoutTarget==="user"){localStorage.removeItem("7block_user_session");localStorage.removeItem("7block_api_token");localStorage.removeItem(DEMO_KEY);closeUpload();closeProjectDetail();closeProfile();applyUserUI();loadProjects()}
+  if(logoutTarget==="user"){
+    const oldUser=currentUser();
+    const oldToken=localStorage.getItem("7block_api_token")||"";
+    const leaveBody={guest_id:guestId(),email:oldUser&&oldUser.email?oldUser.email:null,user_id:oldUser&&oldUser.id?oldUser.id:null};
+    // Tell the presence service to remove this browser/account before clearing credentials.
+    try{
+      await fetch(API_BASE_URL+"/api/presence/leave",{
+        method:"POST",keepalive:true,
+        headers:{"Content-Type":"application/json",...(oldToken?{Authorization:"Bearer "+oldToken}:{})},
+        body:JSON.stringify(leaveBody)
+      });
+    }catch(e){
+      try{navigator.sendBeacon(API_BASE_URL+"/api/presence/leave",new Blob([JSON.stringify(leaveBody)],{type:"text/plain"}))}catch(_){}
+    }
+    try{
+      localStorage.removeItem("7block_user_session");
+      localStorage.removeItem("7block_api_token");
+      localStorage.removeItem(DEMO_KEY);
+      sessionStorage.removeItem("7block_user_session");
+    }catch(e){}
+    closeUpload();closeProjectDetail();closeProfile();closeMenu();closePlusMenu();
+    applyUserUI();
+    await loadProjects();
+    await presencePing();
+  }
   logoutTarget="";
 }
 function toggleMenu(e){e.stopPropagation();closePlusMenu();presencePing();const m=document.getElementById("menu");m.style.display=m.style.display==="block"?"none":"block"}
@@ -1188,7 +1252,7 @@ loadProjects();
 let onlineData=null,onlineTimer=0;
 function guestId(){let g="";try{g=localStorage.getItem("7block_gid")||"";if(!g){g="g"+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("7block_gid",g)}}catch(e){g="g"+Math.random().toString(36).slice(2)}return g}
 async function presencePing(){
-  if(document.hidden)return;
+  if(!siteVerified||document.hidden)return;
   const u=currentUser();
   try{
     const d=await apiRequest("/api/presence",{method:"POST",body:JSON.stringify({guest_id:guestId(),name:u?u.name:null,email:u?u.email:null,role:u?u.role:null})});
@@ -1697,6 +1761,99 @@ updateNet();
   document.addEventListener('touchcancel',end,{passive:true});
   document.addEventListener('click',e=>{if(Date.now()<suppress){e.stopPropagation();e.preventDefault()}},true);
 })();
+
+/* ---------- Google account chooser for the Select Gmail button ---------- */
+function selectGmail(){
+  const err=document.getElementById("gErr");
+  const email=document.getElementById("suEmail");
+  if(err) err.textContent="";
+  // A website cannot read the phone's private Android/Gmail account list.
+  // Google AccountChooser can display accounts already signed into the browser.
+  const chooser="https://accounts.google.com/AccountChooser?continue="+encodeURIComponent("https://mail.google.com/mail/");
+  let opened=null;
+  try{ opened=window.open(chooser,"_blank");
+    if(opened) opened.opener=null; }catch(_){}
+  if(!opened){
+    // Same-tab fallback for browsers that block popups.
+    window.location.href=chooser;
+    return;
+  }
+  if(err){
+    err.textContent="Google account chooser opened. Select your Gmail account, then enter that email here to continue. Phone-only Gmail accounts may not appear unless signed in to this browser.";
+    err.style.color="#cbd5e1";
+  }
+  if(email) email.focus();
+}
+
+/* ---------- Cloudflare Turnstile: verify before showing the site ---------- */
+function siteGateStatus(message,isError){
+  const el=document.getElementById("siteGateStatus");
+  if(el){el.textContent=message;el.style.color=isError?"#ff9aa8":"#cbd5e1"}
+}
+async function startSiteVerification(){
+  if(siteVerified||siteGateBusy)return;
+  siteGateBusy=true;
+  const retry=document.getElementById("siteGateRetry");
+  if(retry)retry.style.display="none";
+  siteGateStatus("Loading Cloudflare verification…",false);
+  const box=document.getElementById("siteGateWidget");
+  if(!box){siteGateBusy=false;return}
+  box.innerHTML="";
+  try{
+    await loadTurnstile();
+    siteTurnstileWidgetId=turnstile.render(box,{
+      sitekey:TURNSTILE_SITE_KEY,
+      theme:"dark",
+      size:"normal",
+      appearance:"always",
+      execution:"render",
+      callback:async function(token){
+        if(!token)return;
+        siteGateStatus("Checking verification with 7BLOCK server…",false);
+        try{
+          const response=await fetch(API_BASE_URL+"/api/verify",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({turnstile_token:token})
+          });
+          const result=await response.json().catch(()=>({}));
+          if(!response.ok||result.ok!==true)throw new Error(result.error||"Cloudflare verification failed. Please try again.");
+          siteVerified=true;
+          siteGateBusy=false;
+          siteGateStatus("Verification successful. Opening 7BLOCK…",false);
+          const gate=document.getElementById("siteGate");
+          if(gate)gate.remove();
+          document.body.classList.remove("site-locked");
+          loadProjects();
+          presencePing();
+        }catch(error){
+          siteGateBusy=false;
+          siteGateStatus(error&&error.message?error.message:"Server verification failed. Please try again.",true);
+          if(retry)retry.style.display="inline-flex";
+          try{if(window.turnstile&&siteTurnstileWidgetId!==null)turnstile.reset(siteTurnstileWidgetId)}catch(_){ }
+        }
+      },
+      "expired-callback":function(){
+        siteGateStatus("Verification expired. Please verify again.",true);
+        siteGateBusy=false;
+        if(retry)retry.style.display="inline-flex";
+      },
+      "error-callback":function(){
+        siteGateStatus("Cloudflare could not complete verification. Check your connection and try again.",true);
+        siteGateBusy=false;
+        if(retry)retry.style.display="inline-flex";
+      }
+    });
+    siteGateStatus("Complete the Cloudflare check to continue.",false);
+  }catch(e){
+    siteGateStatus(e&&e.message?e.message:"Cloudflare verification could not load.",true);
+    siteGateBusy=false;
+    if(retry)retry.style.display="inline-flex";
+  }
+}
+document.addEventListener("DOMContentLoaded",startSiteVerification);
+if(document.readyState!=="loading")startSiteVerification();
+
 </script>
 </body>
 </html>
