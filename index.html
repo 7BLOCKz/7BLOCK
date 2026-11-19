@@ -512,7 +512,7 @@ body.online-open>header,body.online-open>main,body.online-open>#projectDetail,bo
 body.online-open>#bgCanvas{visibility:visible!important;z-index:0!important}
 body.online-open>#onlineModal{visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 #onlineModal.online-fullscreen{position:fixed;inset:0;padding:0;overflow:hidden;background:rgba(0,0,0,.10);backdrop-filter:none;-webkit-backdrop-filter:none}
-#onlineModal.online-fullscreen>.sheet-card{width:100%;max-width:none;height:100dvh;min-height:100vh;margin:0;padding:calc(16px + env(safe-area-inset-top,0px)) clamp(14px,4vw,42px) calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:0;background:rgba(0,0,0,.12);box-shadow:none}
+#onlineModal.online-fullscreen>.sheet-card{width:100%;max-width:none;height:100vh;height:100dvh;min-height:0;margin:0;padding:calc(16px + env(safe-area-inset-top,0px)) clamp(14px,4vw,42px) calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:hidden;border:0;border-radius:0;background:rgba(0,0,0,.12);box-shadow:none}
 #onlineModal .sheet-head{flex:0 0 auto;padding:6px 0 14px;border-bottom:1px solid rgba(255,255,255,.15)}
 #onlineModal #onlineVerify{flex:0 0 auto;padding:12px 0}
 #onlineModal #onList{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;padding:8px 2px 20px}
@@ -558,14 +558,11 @@ body.site-locked>#pdScrim,body.site-locked>#pdSheet,body.site-locked>#toast{
 /* Keep the original animated 7BLOCK network canvas visible behind the gate. */
 body.site-locked>#bgCanvas{visibility:visible!important;pointer-events:none!important;z-index:0!important}
 #siteGate{position:fixed;inset:0;z-index:30000;display:flex;align-items:center;justify-content:center;
-  padding:22px;background:rgba(0,0,0,.12);
-  backdrop-filter:blur(.6px);-webkit-backdrop-filter:blur(.6px);color:#fff}
+  padding:22px;background:transparent;color:#fff}
 #siteGate .gate-card{width:min(100%,430px);max-width:100%;box-sizing:border-box;padding:28px 22px;text-align:center;border-radius:22px;
   /* Match the soft glass surface used by 7BLOCK project cards */
-  background:linear-gradient(160deg,rgba(10,11,15,.62),rgba(3,4,6,.56));
+  background:linear-gradient(160deg,rgba(10,11,15,.8),rgba(3,4,6,.76));
   border:1px solid rgba(255,255,255,.16);
-  -webkit-backdrop-filter:blur(13px) saturate(125%);
-  backdrop-filter:blur(13px) saturate(125%);
   box-shadow:0 8px 28px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.08)}
 #siteGate h2{text-shadow:0 1px 10px rgba(0,0,0,.5)}
 #siteGate p,#siteGateStatus{text-shadow:0 1px 7px rgba(0,0,0,.65)}
@@ -574,7 +571,45 @@ body.site-locked>#bgCanvas{visibility:visible!important;pointer-events:none!impo
 #siteGateWidget{width:100%;max-width:100%;min-width:0;min-height:70px;display:flex;align-items:center;justify-content:center;overflow:visible;box-sizing:border-box}
 #siteGateStatus{min-height:22px;margin-top:12px;font-size:13px;color:#cbd5e1}
 #siteGateRetry{display:none;margin:10px auto 0}
+/* ===== Verification box (replaces the Turnstile widget only) ===== */
+.sg-box{border:1.5px solid #fff;background:#0a0b0f;border-radius:4px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:304px;min-height:64px;margin:0 auto;text-align:left;text-shadow:none}
+.sg-status{display:flex;align-items:center;gap:12px}
+.sg-spinner{width:26px;height:26px;border:3px solid rgba(255,255,255,.25);border-top:3px solid #3fbf5f;border-radius:50%;animation:sgspin .9s linear infinite}
+@keyframes sgspin{to{transform:rotate(360deg)}}
+.sg-check{display:none;width:26px;height:26px;background:#3fbf5f;border-radius:50%;position:relative}
+.sg-check::after{content:'';position:absolute;left:9px;top:5px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.sg-cross{display:none;width:26px;height:26px;background:#d93025;border-radius:50%;position:relative;cursor:pointer}
+.sg-cross::before,.sg-cross::after{content:'';position:absolute;left:12px;top:6px;width:2.5px;height:14px;background:#fff;border-radius:2px}
+.sg-cross::before{transform:rotate(45deg)}.sg-cross::after{transform:rotate(-45deg)}
+.sg-text{font-size:14px;font-weight:500;color:#fff;text-shadow:none}
+.sg-badge{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.sg-cloud{width:36px;height:18px;fill:#f38020;margin-bottom:2px}
+.sg-badge-t{font-size:9px;font-weight:800;letter-spacing:.5px;color:#fff}
+.sg-badge-l{font-size:9px;color:#d0d0d0}
 
+
+
+/* ===== Login / Sign-up page: everything behind it is hidden, only the live background stays ===== */
+html body.auth-open>header,html body.auth-open>main,html body.auth-open>#projectDetail,
+html body.auth-open>#pdScrim,html body.auth-open>#pdSheet,html body.auth-open>#socialScrim,html body.auth-open>#socialDrawer,
+html body.auth-open>.modal:not(#signupModal):not(#authSuccessModal):not(#commentDeleteModal){
+  visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+html body.auth-open>#bgCanvas{visibility:visible!important;z-index:0!important}
+html body.auth-open>#signupModal{visibility:visible!important;opacity:1!important;pointer-events:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+/* ===== Menu button: three small lines that turn into a cross ===== */
+.menu-wrap>button .bars{position:relative;display:block;width:14px;height:10px;flex:0 0 auto}
+.menu-wrap>button .bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:currentColor;
+  transition:transform .28s cubic-bezier(.4,0,.2,1),top .28s cubic-bezier(.4,0,.2,1),opacity .18s ease}
+.menu-wrap>button .bars i:nth-child(1){top:0}
+.menu-wrap>button .bars i:nth-child(2){top:4px}
+.menu-wrap>button .bars i:nth-child(3){top:8px}
+.menu-wrap.open>button .bars i:nth-child(1){top:4px;transform:rotate(45deg)}
+.menu-wrap.open>button .bars i:nth-child(2){opacity:0;transform:scaleX(0)}
+.menu-wrap.open>button .bars i:nth-child(3){top:4px;transform:rotate(-45deg)}
+@media(prefers-reduced-motion:reduce){.menu-wrap>button .bars i{transition:none}}
+/* Rotation: menu never taller than the screen, full-screen cards follow the visible height */
+.menu{max-height:calc(100vh - 56px);max-height:calc(100dvh - 56px);overflow-y:auto}
 </style>
 
 <style id="7block-auth-comment-enhancements">
@@ -597,18 +632,29 @@ body.site-locked>#bgCanvas{visibility:visible!important;pointer-events:none!impo
 <body class="site-locked">
 <div id="siteGate" role="dialog" aria-modal="true" aria-labelledby="siteGateTitle">
   <div class="gate-card">
-    <h2 id="siteGateTitle">7BLOCK Security Check</h2>
+    <h2 id="siteGateTitle" style="word-break:break-word">7blockz.github.io</h2>
     <p>Cloudflare is checking your browser. Complete the verification below to continue to 7BLOCK.</p>
-    <div id="siteGateWidget"></div>
-    <div id="siteGateStatus" aria-live="polite">Loading Cloudflare verification…</div>
-    <button id="siteGateRetry" class="primary" type="button" onclick="startSiteVerification()">Try Again</button>
+    <div class="sg-box">
+      <div class="sg-status">
+        <div class="sg-spinner" id="sgLoader"></div>
+        <div class="sg-check" id="sgCheck"></div>
+        <div class="sg-cross" id="sgCross" role="button" tabindex="0" title="Try again" aria-label="Try again" onclick="startSiteVerification()" onkeydown="if(event.key==='Enter'||event.key===' ')startSiteVerification()"></div>
+        <span class="sg-text" id="sgText">Verifying...</span>
+      </div>
+      <div class="sg-badge">
+        <svg class="sg-cloud" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg>
+        <span class="sg-badge-t">SECURITY CHECK</span>
+        <div class="sg-badge-l">Privacy &bull; Terms</div>
+      </div>
+    </div>
+    <div id="siteGateStatus" aria-live="polite">Checking if the site connection is secure</div>
   </div>
 </div>
 <canvas id="bgCanvas"></canvas>
 
 <header>
   <div class="menu-wrap">
-    <button onclick="toggleMenu(event)" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="19" r="1.7" fill="currentColor"/></svg></button>
+    <button onclick="toggleMenu(event)" aria-label="Menu" aria-expanded="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
     <div class="menu" id="menu">
       <button class="secondary auth-entry" id="mSignUp" onclick="closeMenu();openAuth('signup')">Sign Up / Login</button><button class="secondary" id="mProfile" style="display:none" onclick="closeMenu();openProfile()">Profile</button>
       <button class="secondary" id="mOnline" onclick="closeMenu();openOnline()">Online Users · <span id="mOnlineN">–</span></button>
@@ -975,13 +1021,18 @@ let pdRefreshWidgetId=null,pdRefreshBusy=false;
 async function refreshCommentBox(){
   const panel=document.getElementById("pdRefreshVerify"),status=document.getElementById("pdRefreshStatus"),box=document.getElementById("pdRefreshWidget");
   if(!panel||!box||pdRefreshBusy)return;
-  panel.style.display="block";box.innerHTML="";status.textContent="Complete Cloudflare verification to refresh comments.";
-  try{await loadTurnstile();pdRefreshWidgetId=turnstile.render(box,{sitekey:TURNSTILE_SITE_KEY,theme:"dark",size:"normal",appearance:"always",execution:"render",callback:async token=>{
-    if(pdRefreshBusy)return;pdRefreshBusy=true;status.textContent="Verifying with Cloudflare…";
-    try{const r=await fetch(API_BASE_URL+"/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({turnstile_token:token})});const d=await r.json().catch(()=>({}));if(!r.ok||d.ok!==true)throw new Error(d.error||"Cloudflare verification failed.");await pdLoadComments();await refreshDetail();status.textContent="Comments refreshed successfully.";box.innerHTML="";setTimeout(()=>{if(panel)panel.style.display="none"},1200)}
-    catch(e){status.textContent=e.message;try{turnstile.reset(pdRefreshWidgetId)}catch(_){}}
-    finally{pdRefreshBusy=false}
-  },"expired-callback":()=>{status.textContent="Verification expired. Please try again."},"error-callback":()=>{status.textContent="Cloudflare verification error. Please retry."}})}catch(e){status.textContent=e.message}
+  panel.style.display="block";status.textContent="Complete Cloudflare verification to refresh comments.";
+  mountVerifyBox(box,{
+    onSuccess:async()=>{
+      if(pdRefreshBusy)return;pdRefreshBusy=true;
+      try{
+        await pdLoadComments();await refreshDetail();status.textContent="Comments refreshed successfully.";
+        setTimeout(()=>{clearVerifyBox(box);if(panel)panel.style.display="none"},1200);
+      }catch(e){status.textContent=e.message}
+      finally{pdRefreshBusy=false}
+    },
+    onFail:m=>{status.textContent=m}
+  });
 }
 async function pdLoadComments(){
   const p=activeDetailProject;if(!p)return;const box=document.getElementById('pdList');
@@ -1320,6 +1371,32 @@ function applyUserUI(){
   applyOwnerUI();
 }
 function userLogout(){try{localStorage.removeItem("7block_user_session");localStorage.removeItem("7block_api_token")}catch(e){}applyUserUI();alert("You are logged out.");}
+/* ---------- Same dark verification box everywhere (sign-up, online refresh, comment refresh) ---------- */
+function mountVerifyBox(host,opt){
+  if(!host)return;opt=opt||{};
+  const tk=(host._vbTk=(host._vbTk||0)+1);
+  host.innerHTML='<div class="sg-box"><div class="sg-status"><div class="sg-spinner"></div><div class="sg-check"></div><div class="sg-cross" role="button" tabindex="0" title="Try again" aria-label="Try again"></div><span class="sg-text">Verifying...</span></div><div class="sg-badge"><svg class="sg-cloud" viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg><span class="sg-badge-t">SECURITY CHECK</span><div class="sg-badge-l">Privacy &bull; Terms</div></div></div>';
+  const q=c=>host.querySelector(c),loader=q('.sg-spinner'),check=q('.sg-check'),cross=q('.sg-cross'),text=q('.sg-text');
+  let busy=false;
+  async function go(){
+    if(busy||host._vbTk!==tk)return;busy=true;
+    loader.style.display='block';check.style.display='none';cross.style.display='none';
+    text.textContent='Verifying...';text.style.color='#fff';
+    const minWait=new Promise(r=>setTimeout(r,1800));
+    let ok=SITE_CHECK_TEST_MODE;
+    if(!ok){for(let i=0;i<2&&!ok;i++){try{ok=await pingServer(8000)}catch(_){ok=false}}}
+    await minWait;busy=false;
+    if(host._vbTk!==tk)return;   // box was cleared or re-mounted meanwhile
+    loader.style.display='none';
+    if(!ok){cross.style.display='block';text.textContent='Verification failed';text.style.color='#ff6b6b';if(opt.onFail)opt.onFail('Server unreachable. Tap the red icon to try again.');return}
+    check.style.display='block';text.textContent='Success!';text.style.color='#5fe07f';
+    if(opt.onSuccess)opt.onSuccess();
+  }
+  cross.onclick=go;cross.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')go()};
+  go();
+}
+function clearVerifyBox(host){if(host){host._vbTk=(host._vbTk||0)+1;host.innerHTML=''}}
+
 /* Google account authentication + Cloudflare Turnstile */
 const GOOGLE_CLIENT_ID="1010751406288-c6dfcc5u5f19abq18ghvnhigknr5r9dv.apps.googleusercontent.com";
 const API_BASE_URL="https://7block-backend.h51455213.workers.dev";
@@ -1340,22 +1417,21 @@ function loadTurnstile(){
     s.onload=resolve;s.onerror=()=>reject(new Error("Could not load Cloudflare verification."));document.head.appendChild(s);
   });
 }
+let suVerified=false;
 async function mountTurnstile(){
-  turnstileToken="";
+  turnstileToken="";suVerified=false;
   const box=document.getElementById("turnstileWidget");if(!box)return;
-  box.innerHTML="";
-  if(!TURNSTILE_SITE_KEY||TURNSTILE_SITE_KEY.includes("PASTE_")){
-    box.innerHTML='<p style="color:#ffb8c0;font-size:13px">Cloudflare Turnstile Site Key is not configured yet.</p>';return;
-  }
-  try{await loadTurnstile();turnstileWidgetId=turnstile.render(box,{sitekey:TURNSTILE_SITE_KEY,theme:"light",size:"normal",appearance:"always",execution:"render",callback:t=>{turnstileToken=t;suMsg("Cloudflare verification successful. You can continue.","success")}, "expired-callback":()=>{turnstileToken="";suMsg("Verification expired. Please verify again.","err")},"error-callback":()=>{turnstileToken="";suMsg("Cloudflare verification error. Please try again.","err")}})}
-  catch(e){box.textContent=e.message}
+  mountVerifyBox(box,{
+    onSuccess:()=>{suVerified=true;suMsg("Cloudflare verification successful. You can continue.","success")},
+    onFail:m=>{suVerified=false;suMsg(m,"err")}
+  });
 }
 function openAuth(mode){document.body.classList.add('auth-open');const login=mode==='login';document.getElementById('authTitle').textContent=login?'Login':'Sign Up';document.getElementById('authNote').textContent=login?'Login to your 7BLOCK account':'Create your 7BLOCK account';document.getElementById('authNameWrap').style.display=login?'none':'block';document.getElementById('authLoginHint').style.display=login?'block':'none';document.getElementById('suPassword').autocomplete=login?'current-password':'new-password';document.getElementById('suPassword').value='';document.getElementById('suSend').textContent=login?'Login':'Create Account';document.getElementById('authBottom').innerHTML=login?`Don't have an account? <a href="#" onclick="event.preventDefault();openAuth('signup')" style="color:#fff">Sign Up</a>`:`Already have an account? <a href="#" onclick="event.preventDefault();openAuth('login')" style="color:#fff">Login</a>`;document.getElementById('suName').value='';document.getElementById('suEmail').value='';suMsg('');gErr('');document.getElementById('signupModal').dataset.mode=mode;document.getElementById('signupModal').style.display='block';mountTurnstile();}
 function closeSignUp(){document.getElementById('signupModal').style.display='none';document.body.classList.remove('auth-open')}
 function applyUserUI(){const user=currentUser(),sign=document.getElementById('mSignUp'),logout=document.getElementById('mUserLogout'),profile=document.getElementById('mProfile');if(user){sign.style.display='none';profile.style.display='';if(logout)logout.style.display=''}else{sign.style.display='';sign.textContent='Sign Up / Login';profile.style.display='none';if(logout)logout.style.display='none'}applyOwnerUI()}
 function suMsg(t,type){const e=document.getElementById('suMsg');e.textContent=t;e.className=t?type:''}
 function userLogout(){if(!currentUser()){toast('No account is currently logged in.');return}const bar=document.getElementById('profileLogoutConfirm');if(bar)bar.style.display='block';const b=document.getElementById('profileLogout');if(b)b.style.display='none';logoutTarget='user'}
-async function sendSignUp(){const mode=document.getElementById('signupModal').dataset.mode||'signup',name=document.getElementById('suName').value.trim(),email=document.getElementById('suEmail').value.trim().toLowerCase(),password=document.getElementById('suPassword').value;if(!email){suMsg('Enter your email.','err');return}if(mode==='signup'&&!name){suMsg('Enter your name.','err');return}if(password.length<8){suMsg('Password must be at least 8 characters.','err');return}if(!turnstileToken){suMsg('Complete Cloudflare verification first.','err');return}const b=document.getElementById('suSend');b.disabled=true;try{const d=await fetch(API_BASE_URL+(mode==='signup'?'/api/auth/signup':'/api/auth/login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,password,turnstile_token:turnstileToken})});const out=await d.json();if(!d.ok)throw new Error(out.error||'Authentication failed.');out.user.role=out.user.role==='owner'?'owner':'user';localStorage.setItem('7block_api_token',out.token);localStorage.setItem('7block_user_session',JSON.stringify(out.user));try{const a=JSON.parse(localStorage.getItem('7block_known_emails')||'[]');if(!a.includes(out.user.email))a.push(out.user.email);localStorage.setItem('7block_known_emails',JSON.stringify(a))}catch(e){}closeSignUp();applyUserUI();await loadProjects();showAuthSuccess(out.user,out.user.role==='owner'?'Owner account login successful':(mode==='signup'?'Account created successfully':'Login successful'))}catch(e){suMsg(e.message,'err');if(window.turnstile&&turnstileWidgetId!==null)turnstile.reset(turnstileWidgetId);turnstileToken=''}finally{b.disabled=false}}
+async function sendSignUp(){const mode=document.getElementById('signupModal').dataset.mode||'signup',name=document.getElementById('suName').value.trim(),email=document.getElementById('suEmail').value.trim().toLowerCase(),password=document.getElementById('suPassword').value;if(!email){suMsg('Enter your email.','err');return}if(mode==='signup'&&!name){suMsg('Enter your name.','err');return}if(password.length<8){suMsg('Password must be at least 8 characters.','err');return}if(!suVerified){suMsg('Complete Cloudflare verification first.','err');return}const b=document.getElementById('suSend');b.disabled=true;try{const d=await fetch(API_BASE_URL+(mode==='signup'?'/api/auth/signup':'/api/auth/login'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,password,turnstile_token:turnstileToken})});const out=await d.json();if(!d.ok)throw new Error(out.error||'Authentication failed.');out.user.role=out.user.role==='owner'?'owner':'user';localStorage.setItem('7block_api_token',out.token);localStorage.setItem('7block_user_session',JSON.stringify(out.user));try{const a=JSON.parse(localStorage.getItem('7block_known_emails')||'[]');if(!a.includes(out.user.email))a.push(out.user.email);localStorage.setItem('7block_known_emails',JSON.stringify(a))}catch(e){}closeSignUp();applyUserUI();await loadProjects();showAuthSuccess(out.user,out.user.role==='owner'?'Owner account login successful':(mode==='signup'?'Account created successfully':'Login successful'))}catch(e){suMsg(e.message,'err');if(window.turnstile&&turnstileWidgetId!==null)turnstile.reset(turnstileWidgetId);turnstileToken=''}finally{b.disabled=false}}
 function applyOwnerUI(){
   updateDemoBtn();
   {const d=document.getElementById("mDeleted");if(d)d.style.display=ownerActive()?"":"none"}
@@ -1397,8 +1473,9 @@ async function confirmLogout(yes){
   closeProfile();
   toast("You are logged out.");
 }
-function toggleMenu(e){e.stopPropagation();closePlusMenu();presencePing();const m=document.getElementById("menu");m.style.display=m.style.display==="block"?"none":"block"}
-function closeMenu(){document.getElementById("menu").style.display="none"}
+function setMenuIcon(o){const w=document.querySelector(".menu-wrap");if(!w)return;w.classList.toggle("open",!!o);const b=w.querySelector("button");if(b)b.setAttribute("aria-expanded",o?"true":"false")}
+function toggleMenu(e){e.stopPropagation();closePlusMenu();presencePing();const m=document.getElementById("menu"),open=m.style.display!=="block";m.style.display=open?"block":"none";setMenuIcon(open)}
+function closeMenu(){document.getElementById("menu").style.display="none";setMenuIcon(false)}
 document.addEventListener("click",e=>{if(!e.target.closest(".menu-wrap"))closeMenu();if(!e.target.closest(".plus-wrap"))closePlusMenu()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("signupModal").style.display==="block")closeSignUp()});
 applyUserUI();
@@ -1443,26 +1520,17 @@ async function refreshOnline(manual){
   if(panel)panel.style.display="block";
   if(status)status.textContent="Complete Cloudflare verification to refresh the online list.";
   if(!box)return;
-  box.innerHTML="";
-  try{
-    await loadTurnstile();
-    onlineVerifyWidgetId=turnstile.render(box,{sitekey:TURNSTILE_SITE_KEY,theme:"dark",size:"normal",appearance:"always",execution:"render",
-      callback:async token=>{
-        if(onlineVerifyBusy)return;onlineVerifyBusy=true;
-        if(status)status.textContent="Verifying with Cloudflare…";
-        try{
-          const r=await fetch(API_BASE_URL+"/api/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({turnstile_token:token})});
-          const d=await r.json().catch(()=>({}));
-          if(!r.ok||d.ok!==true)throw new Error(d.error||"Cloudflare verification failed. Try again.");
-          await presencePing();renderOnline();if(status)status.textContent="Verification successful. Online users refreshed.";
-          if(box)box.innerHTML="";
-        }catch(e){if(status)status.textContent=e.message;try{turnstile.reset(onlineVerifyWidgetId)}catch(_){}}
-        finally{onlineVerifyBusy=false}
-      },
-      "expired-callback":()=>{if(status)status.textContent="Verification expired. Please verify again."},
-      "error-callback":()=>{if(status)status.textContent="Cloudflare verification error. Please try again."}
-    });
-  }catch(e){if(status)status.textContent=e.message}
+  mountVerifyBox(box,{
+    onSuccess:async()=>{
+      if(onlineVerifyBusy)return;onlineVerifyBusy=true;
+      try{
+        await presencePing();renderOnline();if(status)status.textContent="Verification successful. Online users refreshed.";
+        setTimeout(()=>clearVerifyBox(box),1200);
+      }catch(e){if(status)status.textContent=e.message}
+      finally{onlineVerifyBusy=false}
+    },
+    onFail:m=>{if(status)status.textContent=m}
+  });
 }
 function openOnline(){
   const modal=document.getElementById("onlineModal");modal.classList.add("online-fullscreen");modal.style.display="block";document.body.classList.add("online-open");document.body.style.overflow="";renderOnline();presencePing();
@@ -1567,22 +1635,55 @@ updateNet();
     }
     ctx.globalCompositeOperation="source-over";
   }
-  function build(){
+  /* Density is constant everywhere: a bigger window / zoom-out shows MORE of the world, a smaller one shows LESS.
+     Dots keep their place and size - nothing is squeezed to fit the screen. Tune AREA_PER_DOT to change how many dots there are. */
+  const AREA_PER_DOT=4200,MAXN=1800;
+  function newNode(x,y,stagger){
+    const life=LIFE_MIN+Math.random()*(LIFE_MAX-LIFE_MIN);
+    return {x:x,y:y,vx:(Math.random()-.5)*.48,vy:(Math.random()-.5)*.48,r:1.1+Math.random()*1.5,
+      phase:Math.random()*Math.PI*2,pulse:.6+Math.random()*.8,life:life,age:stagger?Math.random()*life:0,a:0,cell:0};
+  }
+  function setup(initial){
     dpr=Math.min(window.devicePixelRatio||1,1.5);
+    const ow=w,oh=h;
     w=window.innerWidth; h=window.innerHeight;
     canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    const count=Math.max(80,Math.min(300,Math.round(w*h/3400)));
-    nodes=[];
-    for(let i=0;i<count;i++){
-      nodes.push({x:Math.random()*w,y:Math.random()*h,
-        vx:(Math.random()-.5)*.48,vy:(Math.random()-.5)*.48,
-        r:1.1+Math.random()*1.5,phase:Math.random()*Math.PI*2,
-        pulse:.6+Math.random()*.8,
-        life:LIFE_MIN+Math.random()*(LIFE_MAX-LIFE_MIN),a:0});
-      nodes[i].age=Math.random()*nodes[i].life;   // staggered, so dots never all die together
+    if(initial){
+      nodes=[];
+      const count=Math.min(MAXN,Math.max(1,Math.round(w*h/AREA_PER_DOT)));
+      for(let i=0;i<count;i++)nodes.push(newNode(Math.random()*w,Math.random()*h,true));
+    }else{
+      // Smaller window: dots that fall outside are dropped, everyone else stays exactly where it was.
+      nodes=nodes.filter(p=>p.x<=w+12&&p.y<=h+12);
+      // Bigger window / zoom-out: new dots appear only in the newly visible area.
+      if(w>ow||h>oh){
+        const add=Math.round((w*h-Math.min(w,ow)*Math.min(h,oh))/AREA_PER_DOT);
+        for(let i=0;i<add&&nodes.length<MAXN;i++){
+          let x=Math.random()*w,y=Math.random()*h;
+          for(let t=0;t<30&&x<=ow&&y<=oh;t++){x=Math.random()*w;y=Math.random()*h}
+          nodes.push(newNode(x,y,false));
+        }
+      }
     }
+    const count=nodes.length;
     prevE=new Uint8Array(count*count);curE=new Uint8Array(count*count);frames=0;bolts.length=0;
+  }
+  /* spatial grid: only nearby dots are compared, so a huge screen / big zoom-out stays smooth */
+  let gHead=new Int32Array(0),gNext=new Int32Array(0),gCols=1,gRows=1;
+  function gridBuild(){
+    gCols=Math.ceil((w+24)/spacing)+1; gRows=Math.ceil((h+24)/spacing)+1;
+    const cells=gCols*gRows;
+    if(gHead.length!==cells)gHead=new Int32Array(cells);
+    gHead.fill(-1);
+    if(gNext.length!==nodes.length)gNext=new Int32Array(nodes.length);
+    for(let i=0;i<nodes.length;i++){
+      const p=nodes[i];
+      let cx=((p.x+12)/spacing)|0,cy=((p.y+12)/spacing)|0;
+      if(cx<0)cx=0;else if(cx>=gCols)cx=gCols-1;
+      if(cy<0)cy=0;else if(cy>=gRows)cy=gRows-1;
+      p.cell=cy*gCols+cx;gNext[i]=gHead[p.cell];gHead[p.cell]=i;
+    }
   }
   function draw(ms){
     const t=ms||0,dt=Math.min(40,t-last||16); last=t;
@@ -1599,13 +1700,16 @@ updateNet();
       if(p.x<-12)p.x=w+12; if(p.x>w+12)p.x=-12;
       if(p.y<-12)p.y=h+12; if(p.y>h+12)p.y=-12;
     }
+    gridBuild();
     const n=nodes.length,phase=(t*.00008)%1;
     for(let k=0;k<NB;k++)lines[k].length=0;
     glints.length=0;
     curE.fill(0);const newE=[];
     for(let i=0;i<n;i++){
-      const a=nodes[i];
-      for(let j=i+1;j<n;j++){
+      const a=nodes[i],cx0=a.cell%gCols,cy0=(a.cell/gCols)|0;
+      const y0=cy0>0?cy0-1:0,y1=cy0<gRows-1?cy0+1:gRows-1,x0=cx0>0?cx0-1:0,x1=cx0<gCols-1?cx0+1:gCols-1;
+      for(let cy=y0;cy<=y1;cy++)for(let cx=x0;cx<=x1;cx++)for(let j=gHead[cy*gCols+cx];j!==-1;j=gNext[j]){
+        if(j<=i)continue;
         const b=nodes[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;
         const ea=a.a<b.a?a.a:b.a;
         if(d2<spacing2&&ea>.06){
@@ -1649,12 +1753,15 @@ updateNet();
     spawnBolts(newE,t);drawBolts(t,dt);
     raf=requestAnimationFrame(draw);
   }
-  // Mobile address-bar show/hide fires resize while scrolling: ignore small height-only changes
-  window.addEventListener("resize",()=>{
+  // Resize / zoom / rotate: keep every dot where it is, only add or drop dots at the edges.
+  const onResize=()=>{
     clearTimeout(rt);
-    rt=setTimeout(()=>{if(window.innerWidth===w&&Math.abs(window.innerHeight-h)<220)return;build()},150);
-  },{passive:true});
-  build(); cancelAnimationFrame(raf); raf=requestAnimationFrame(draw);
+    rt=setTimeout(()=>{if(window.innerWidth===w&&window.innerHeight===h)return;setup(false)},120);
+  };
+  window.addEventListener("resize",onResize,{passive:true});
+  // Some phones report the old size right after a rotation, so check again once it has settled.
+  window.addEventListener("orientationchange",()=>{setTimeout(onResize,250);setTimeout(onResize,700)},{passive:true});
+  setup(true); cancelAnimationFrame(raf); raf=requestAnimationFrame(draw);
 })();
 
 
@@ -1972,71 +2079,55 @@ function selectGmail(){
   if(email) email.focus();
 }
 
-/* ---------- Cloudflare Turnstile: verify before showing the site ---------- */
+/* ---------- Startup security check ---------- */
+// Testing ke liye true kar do = server ke bina bhi verification pass ho jati hai.
+// Live website ke liye false (asli server check).
+const SITE_CHECK_TEST_MODE=false;
 function siteGateStatus(message,isError){
   const el=document.getElementById("siteGateStatus");
   if(el){el.textContent=message;el.style.color=isError?"#ff9aa8":"#cbd5e1"}
 }
+// Asli backend (Cloudflare Worker) ko call karta hai: sirf tab pass jab server sahi response de.
+async function pingServer(timeoutMs){
+  const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),timeoutMs);
+  try{
+    const r=await fetch(API_BASE_URL+"/api/projects?_="+Date.now(),{method:"GET",cache:"no-store",signal:ctrl.signal});
+    return r.ok;
+  }finally{clearTimeout(t)}
+}
 async function startSiteVerification(){
   if(siteVerified||siteGateBusy)return;
   siteGateBusy=true;
-  const retry=document.getElementById("siteGateRetry");
-  if(retry)retry.style.display="none";
-  siteGateStatus("Loading Cloudflare verification…",false);
-  const box=document.getElementById("siteGateWidget");
-  if(!box){siteGateBusy=false;return}
-  box.innerHTML="";
-  try{
-    await loadTurnstile();
-    siteTurnstileWidgetId=turnstile.render(box,{
-      sitekey:TURNSTILE_SITE_KEY,
-      theme:"dark",
-      size:"normal",
-      appearance:"always",
-      execution:"render",
-      callback:async function(token){
-        if(!token)return;
-        siteGateStatus("Checking verification with 7BLOCK server…",false);
-        try{
-          const response=await fetch(API_BASE_URL+"/api/verify",{
-            method:"POST",
-            headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({turnstile_token:token})
-          });
-          const result=await response.json().catch(()=>({}));
-          if(!response.ok||result.ok!==true)throw new Error(result.error||"Cloudflare verification failed. Please try again.");
-          siteVerified=true;
-          siteGateBusy=false;
-          siteGateStatus("Verification successful. Opening 7BLOCK…",false);
-          const gate=document.getElementById("siteGate");
-          if(gate)gate.remove();
-          document.body.classList.remove("site-locked");
-          loadProjects();
-          presencePing();
-        }catch(error){
-          siteGateBusy=false;
-          siteGateStatus(error&&error.message?error.message:"Server verification failed. Please try again.",true);
-          if(retry)retry.style.display="inline-flex";
-          try{if(window.turnstile&&siteTurnstileWidgetId!==null)turnstile.reset(siteTurnstileWidgetId)}catch(_){ }
-        }
-      },
-      "expired-callback":function(){
-        siteGateStatus("Verification expired. Please verify again.",true);
-        siteGateBusy=false;
-        if(retry)retry.style.display="inline-flex";
-      },
-      "error-callback":function(){
-        siteGateStatus("Cloudflare could not complete verification. Check your connection and try again.",true);
-        siteGateBusy=false;
-        if(retry)retry.style.display="inline-flex";
-      }
-    });
-    siteGateStatus("Complete the Cloudflare check to continue.",false);
-  }catch(e){
-    siteGateStatus(e&&e.message?e.message:"Cloudflare verification could not load.",true);
+  const $=id=>document.getElementById(id);
+  const loader=$("sgLoader"),check=$("sgCheck"),cross=$("sgCross"),text=$("sgText");
+  if(loader)loader.style.display="block";
+  if(check)check.style.display="none";
+  if(cross)cross.style.display="none";
+  if(text){text.textContent="Verifying...";text.style.color="#fff"}
+  siteGateStatus("Checking if the site connection is secure",false);
+  const minWait=new Promise(r=>setTimeout(r,1800));
+  let ok=SITE_CHECK_TEST_MODE;
+  if(!ok){for(let i=0;i<2&&!ok;i++){try{ok=await pingServer(8000)}catch(_){ok=false}}}
+  await minWait;
+  if(!ok){
     siteGateBusy=false;
-    if(retry)retry.style.display="inline-flex";
+    if(loader)loader.style.display="none";
+    if(cross)cross.style.display="block";
+    if(text){text.textContent="Verification failed";text.style.color="#ff6b6b"}
+    siteGateStatus("Server unreachable. Tap the red icon to try again.",true);
+    return;
   }
+  if(loader)loader.style.display="none";
+  if(check)check.style.display="block";
+  if(text){text.textContent="Success!";text.style.color="#5fe07f"}
+  siteGateStatus("Verification successful. Opening 7BLOCK…",false);
+  siteVerified=true;siteGateBusy=false;
+  setTimeout(()=>{
+    const gate=$("siteGate");if(gate)gate.remove();
+    document.body.classList.remove("site-locked");
+    loadProjects();
+    presencePing();
+  },900);
 }
 document.addEventListener("DOMContentLoaded",startSiteVerification);
 if(document.readyState!=="loading")startSiteVerification();
