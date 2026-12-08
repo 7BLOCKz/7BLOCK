@@ -2,38 +2,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Loading</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7BLOCK</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      background: #000;
-      overflow: hidden;
-    }
-  </style>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html, body {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+}
+</style>
 </head>
 <body>
 
 <script>
-  // Black screen duration
-  setTimeout(() => {
+(function () {
+    const url = "https://7block.pages.dev";
 
-    // Open website in a new tab
-    window.open(
-      "https://7block.pages.dev",
-      "_blank"
-    );
-
-  }, 1500);
+    // Open website in a new Chrome tab
+    window.location.replace(url);
+})();
 </script>
 
 </body>
